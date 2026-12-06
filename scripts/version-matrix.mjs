@@ -7,13 +7,14 @@ const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
   console.log(`用法: node scripts/version-matrix.mjs [选项]
 
-扫描子仓库全部 package.json，汇总公开 npm 包版本并检查 @tidaltolabs/* 跨仓依赖是否漂移。
+扫描子仓库全部 package.json 与 pyproject.toml，汇总公开 npm / PyPI 包版本并检查跨仓依赖是否漂移。
 
 选项:
-  --strict              若检测到任何跨仓依赖版本滞后或漂移，返回非零退出码
-  --json                以 JSON 格式输出包清单与跨仓依赖分析
-  --repo <name[,name]>  仅扫描指定子仓库（支持多次传入或逗号分隔）
-  -h, --help            显示帮助信息`);
+  --strict                 若检测到任何跨仓依赖版本滞后或漂移，返回非零退出码
+  --json                   以 JSON 格式输出包清单与跨仓依赖分析
+  --repo <name[,name]>     仅扫描指定子仓库（支持多次传入或逗号分隔）
+  --runtime <node|python>  仅扫描指定运行时生态的子仓库
+  -h, --help               显示帮助信息`);
   process.exit(0);
 }
 
@@ -35,11 +36,11 @@ function parseSemver(ver) {
 }
 
 /**
- * 比较声明的依赖范围是否已落后于生态当前版本。
+ * 比较声明的 npm 依赖范围是否已落后于生态当前版本。
  *
  * @param {string} spec - package.json 中声明的版本范围
- * @param {string} latest - 生态总仓内对应包的当前版本
- * @returns {"对齐"|"兼容但非最新"|"版本滞后"|"未在总仓找到"} 检查结论
+ * @param {string | null} latest - 生态总仓内对应包的当前版本
+ * @returns {"对齐"|"兼容但非最新"|"版本滞后"|"未在总仓找到"|"需人工核对"} 检查结论
  */
 function evaluateSpec(spec, latest) {
   if (!latest) return "未在总仓找到";
@@ -68,7 +69,7 @@ function evaluateSpec(spec, latest) {
 }
 
 /**
- * 收集子仓库内全部 package.json 路径（含根目录与 packages/* 子目录）。
+ * 收集 Node 子仓库内全部 package.json 路径（含根目录与 packages/* 子目录）。
  *
  * @param {string} repoDir - 子仓库根目录
  * @returns {string[]} package.json 路径数组
@@ -94,12 +95,47 @@ function collectPackageFiles(repoDir) {
   return files;
 }
 
+/**
+ * 轻量解析 Python pyproject.toml 中 `[project]` 段的 name、version 与 tidaltolabs-* 依赖。
+ *
+ * @param {string} pyprojectPath - pyproject.toml 文件路径
+ * @returns {{ name: string, version: string, dependencies: string[] } | null} 解析结果
+ */
+function parsePyprojectManifest(pyprojectPath) {
+  if (!existsSync(pyprojectPath)) return null;
+  const content = readFileSync(pyprojectPath, "utf8");
+  const projectMatch = /(?:^|\n)\[project\]\s*\n([\s\S]*?)(?=\n\[|$)/.exec(content);
+  if (!projectMatch) return null;
+  const block = projectMatch[1];
+
+  const nameMatch = /^name\s*=\s*["']([^"']+)["']/m.exec(block);
+  const verMatch = /^version\s*=\s*["']([^"']+)["']/m.exec(block);
+  if (!nameMatch || !verMatch) return null;
+
+  const dependencies = [];
+  const depsMatch = /^dependencies\s*=\s*\[([\s\S]*?)\]/m.exec(block);
+  if (depsMatch) {
+    for (const itemMatch of depsMatch[1].matchAll(/["']([^"']+)["']/g)) {
+      dependencies.push(itemMatch[1].trim());
+    }
+  }
+
+  return {
+    name: nameMatch[1].trim(),
+    version: verMatch[1].trim(),
+    dependencies
+  };
+}
+
 const selectedNames = new Set(repos.map((r) => r.name));
 const publishedPackages = [];
+const publishedPythonPackages = [];
 const publishedMap = new Map();
+const publishedPyMap = new Map();
 const manifests = [];
+const pyManifests = [];
 
-// 始终遍历全部已初始化子仓建立完整生态版本字典，再按 --repo 筛选展示目标
+// 始终遍历全部已初始化子仓建立完整生态版本字典，再按筛选条件展示目标
 for (const repo of REPOS) {
   if (!isRepoInitialized(repo)) {
     if (selectedNames.has(repo.name)) {
@@ -108,6 +144,24 @@ for (const repo of REPOS) {
     continue;
   }
   const repoDir = getRepoDir(repo);
+
+  if (repo.runtime === "python") {
+    const pyPkg = parsePyprojectManifest(path.join(repoDir, "pyproject.toml"));
+    if (pyPkg) {
+      publishedPyMap.set(pyPkg.name, pyPkg.version);
+      if (selectedNames.has(repo.name)) {
+        publishedPythonPackages.push({
+          repo: repo.name,
+          layer: repo.layer,
+          name: pyPkg.name,
+          version: pyPkg.version
+        });
+        pyManifests.push({ repo: repo.name, layer: repo.layer, pyPkg });
+      }
+    }
+    continue;
+  }
+
   for (const pkgFile of collectPackageFiles(repoDir)) {
     const pkg = JSON.parse(readFileSync(pkgFile, "utf8"));
     if (pkg.private !== true && pkg.name && pkg.version) {
@@ -149,6 +203,25 @@ for (const { repo, pkg } of manifests) {
   }
 }
 
+for (const { repo, pyPkg } of pyManifests) {
+  for (const depSpec of pyPkg.dependencies) {
+    const m = /^(tidaltolabs-[a-z0-9-]+)\s*(.*)$/i.exec(depSpec);
+    if (!m) continue;
+    const depName = m[1];
+    const spec = m[2].trim() || "*";
+    const latest = publishedPyMap.get(depName) ?? null;
+    crossRepoDeps.push({
+      consumerRepo: repo,
+      consumerPkg: pyPkg.name,
+      field: "dependencies",
+      targetPkg: depName,
+      declaredSpec: spec,
+      ecosystemVersion: latest ?? "-",
+      status: latest ? "需人工核对" : "未在总仓找到"
+    });
+  }
+}
+
 const hasDrift = crossRepoDeps.some((d) => d.status !== "对齐");
 
 if (jsonMode) {
@@ -156,6 +229,7 @@ if (jsonMode) {
     JSON.stringify(
       {
         publishedPackages,
+        publishedPythonPackages,
         crossRepoDeps,
         hasDrift
       },
@@ -170,9 +244,15 @@ if (jsonMode) {
     publishedPackages.map((p) => [p.repo, p.layer, p.name, p.version])
   );
 
-  console.log("\n跨仓 @tidaltolabs/* 依赖检查：\n");
+  console.log(`\n共发现 ${publishedPythonPackages.length} 个公开 PyPI 包：\n`);
+  printTable(
+    ["所属仓库", "层级", "PyPI 包名", "当前版本"],
+    publishedPythonPackages.map((p) => [p.repo, p.layer, p.name, p.version])
+  );
+
+  console.log("\n跨仓 @tidaltolabs/* 与 tidaltolabs-* 依赖检查：\n");
   if (crossRepoDeps.length === 0) {
-    console.log("无外部跨仓 @tidaltolabs/* 引用。");
+    console.log("无外部跨仓生态依赖引用。");
   } else {
     printTable(
       ["消费仓库", "消费包", "依赖类型", "目标包", "声明版本", "生态当前版本", "状态"],

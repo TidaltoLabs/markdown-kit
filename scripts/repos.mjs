@@ -15,7 +15,8 @@ export const ROOT_DIR = path.resolve(__dirname, "..");
  * @property {string} name - 仓库名称与目录名
  * @property {string} path - 相对总仓根目录的子模块路径
  * @property {"L0"|"L1"|"L2"} layer - 依赖拓扑层级
- * @property {"verify"|"check"} verifyScript - 标准完整门禁脚本名
+ * @property {"node"|"python"} runtime - 子仓库运行时生态
+ * @property {"verify"|"check"|"pytest"} verifyScript - 标准完整门禁脚本名
  * @property {string} description - 仓库职责简述
  */
 
@@ -25,13 +26,31 @@ export const REPOS = [
     name: "markdown-echarts",
     path: "repos/markdown-echarts",
     layer: "L0",
+    runtime: "node",
     verifyScript: "verify",
     description: "安全可验证的 ECharts YAML 围栏与浏览器 SVG/PNG 渲染库"
+  },
+  {
+    name: "markdown-echarts-py",
+    path: "repos/markdown-echarts-py",
+    layer: "L0",
+    runtime: "python",
+    verifyScript: "pytest",
+    description: "安全可验证的 ECharts Markdown 围栏解析与 AI 图表工具包（Python / PyPI）"
+  },
+  {
+    name: "markdown-mermaid-py",
+    path: "repos/markdown-mermaid-py",
+    layer: "L0",
+    runtime: "python",
+    verifyScript: "pytest",
+    description: "面向 AI 与 Markdown 的 Mermaid 安全校验与引号保护工具包（Python / PyPI）"
   },
   {
     name: "markdown-themes",
     path: "repos/markdown-themes",
     layer: "L0",
+    runtime: "node",
     verifyScript: "check",
     description: "Markdown 主题引擎、公共资产与 15 套独立主题包"
   },
@@ -39,6 +58,7 @@ export const REPOS = [
     name: "markdown-stream",
     path: "repos/markdown-stream",
     layer: "L0",
+    runtime: "node",
     verifyScript: "verify",
     description: "框架无关的流式增量分块、防闪烁修补与自定义围栏渲染引擎"
   },
@@ -46,6 +66,7 @@ export const REPOS = [
     name: "markdown-block-styler",
     path: "repos/markdown-block-styler",
     layer: "L1",
+    runtime: "node",
     verifyScript: "verify",
     description: "markdown-it 声明式块级渲染注册表与可扩展自定义围栏插件"
   },
@@ -53,6 +74,7 @@ export const REPOS = [
     name: "paging-engine",
     path: "repos/paging-engine",
     layer: "L1",
+    runtime: "node",
     verifyScript: "check",
     description: "基于 Paged.js 的浏览器分页引擎与 Markdown/图表/Mermaid 适配器"
   },
@@ -60,6 +82,7 @@ export const REPOS = [
     name: "paging-pdf",
     path: "repos/paging-pdf",
     layer: "L2",
+    runtime: "node",
     verifyScript: "check",
     description: "基于分页结果的 Node.js (Playwright) 与 Electron PDF 导出驱动"
   }
@@ -83,7 +106,8 @@ export function getRepoDir(repo) {
  */
 export function isRepoInitialized(repo) {
   const dir = getRepoDir(repo);
-  return existsSync(path.join(dir, ".git")) && existsSync(path.join(dir, "package.json"));
+  const manifestFile = repo.runtime === "python" ? "pyproject.toml" : "package.json";
+  return existsSync(path.join(dir, ".git")) && existsSync(path.join(dir, manifestFile));
 }
 
 /**
@@ -108,14 +132,15 @@ export function runGit(args, cwd = ROOT_DIR) {
 }
 
 /**
- * 从命令行参数中解析 `--repo <name1,name2>`（支持多次传入或逗号分隔），
- * 返回筛选后的拓扑序子仓库列表。若未传 `--repo`，返回全部仓库。
+ * 从命令行参数中解析 `--repo <name1,name2>` 与 `--runtime <node|python>`，
+ * 返回筛选后的拓扑序子仓库列表。若未传筛选条件，返回全部仓库。
  *
  * @param {string[]} argv - 命令行参数列表（不含 node 与脚本路径）
  * @returns {RepoMeta[]} 筛选后的子仓库数组
  */
 export function parseRepoFilter(argv) {
   const requested = [];
+  const runtimes = [];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--repo" && argv[i + 1]) {
@@ -123,21 +148,38 @@ export function parseRepoFilter(argv) {
       i += 1;
     } else if (arg.startsWith("--repo=")) {
       requested.push(...arg.slice("--repo=".length).split(",").map((s) => s.trim()).filter(Boolean));
+    } else if (arg === "--runtime" && argv[i + 1]) {
+      runtimes.push(...argv[i + 1].split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
+      i += 1;
+    } else if (arg.startsWith("--runtime=")) {
+      runtimes.push(...arg.slice("--runtime=".length).split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
     }
   }
 
-  if (requested.length === 0) {
-    return REPOS;
+  if (runtimes.length > 0) {
+    const validRuntimes = new Set(["node", "python"]);
+    const unknownRt = runtimes.filter((rt) => !validRuntimes.has(rt));
+    if (unknownRt.length > 0) {
+      throw new Error(`未知运行时类型: ${unknownRt.join(", ")}。可选值: node, python`);
+    }
   }
 
-  const validNames = new Set(REPOS.map((r) => r.name));
-  const unknown = requested.filter((name) => !validNames.has(name));
-  if (unknown.length > 0) {
-    throw new Error(`未知子仓库名: ${unknown.join(", ")}。可选值: ${REPOS.map((r) => r.name).join(", ")}`);
+  if (requested.length > 0) {
+    const validNames = new Set(REPOS.map((r) => r.name));
+    const unknown = requested.filter((name) => !validNames.has(name));
+    if (unknown.length > 0) {
+      throw new Error(`未知子仓库名: ${unknown.join(", ")}。可选值: ${REPOS.map((r) => r.name).join(", ")}`);
+    }
   }
 
-  const selectedSet = new Set(requested);
-  return REPOS.filter((r) => selectedSet.has(r.name));
+  const selectedSet = requested.length > 0 ? new Set(requested) : null;
+  const runtimeSet = runtimes.length > 0 ? new Set(runtimes) : null;
+
+  return REPOS.filter((r) => {
+    if (selectedSet && !selectedSet.has(r.name)) return false;
+    if (runtimeSet && !runtimeSet.has(r.runtime)) return false;
+    return true;
+  });
 }
 
 /**

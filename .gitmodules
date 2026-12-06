@@ -22,3 +22,11 @@
 	path = repos/paging-pdf
 	url = https://github.com/TidaltoLabs/paging-pdf.git
 	branch = main
+[submodule "repos/markdown-echarts-py"]
+	path = repos/markdown-echarts-py
+	url = https://github.com/TidaltoLabs/markdown-echarts-py.git
+	branch = main
+[submodule "repos/markdown-mermaid-py"]
+	path = repos/markdown-mermaid-py
+	url = https://github.com/TidaltoLabs/markdown-mermaid-py.git
+	branch = main

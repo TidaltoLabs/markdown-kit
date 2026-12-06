@@ -2,18 +2,20 @@
 
 最后更新：2026-12-06
 
-本文档记录 `markdown-kit` 当前锁定的各子仓库基线提交、对应标签、公开 npm 包清单及跨仓依赖对齐状态。
+本文档记录 `markdown-kit` 当前锁定的各子仓库基线提交、对应标签、公开 npm / PyPI 包清单及跨仓依赖对齐状态。
 
 ## 一、子仓库基线指针
 
-| 子仓库 | 层级 | 锁定提交 | 标签 / 描述 | 说明 |
-| --- | --- | --- | --- | --- |
-| `markdown-echarts` | L0 | `66ee791458f4e176a584d140adab12d2ce5681bc` | `v0.5.3` | 自适应饼图半径与展开态系列覆写修复 |
-| `markdown-themes` | L0 | `cfabc96352bdf3d531894e3c96024ce7e753755d` | `v0.2.0-1-gcfabc96` | 含 `markdown-theme-slate` 在内的 15 套主题 |
-| `markdown-stream` | L0 | `755066acb68580c1ddf744999b8365880915850c` | `v0.1.0` | 首个流式引擎发行基线 |
-| `markdown-block-styler` | L1 | `5d031fba8cbdc789335fc7566ef422f0c9931d17` | `v0.1.0` | 首个块级注册表发行基线 |
-| `paging-engine` | L1 | `622635d6b3602d75ad276635dd2f5b5234371fa4` | `v0.2.2` | 严格图表统计派生基线 |
-| `paging-pdf` | L2 | `0f10b8fefea58eb0f069d175a9721de6e8aa6cb5` | `v0.2.0` | 独立导出驱动基线 |
+| 子仓库 | 层级 | 运行时 | 锁定提交 | 标签 / 描述 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `markdown-echarts` | L0 | Node | `66ee791458f4e176a584d140adab12d2ce5681bc` | `v0.5.3` | 自适应饼图半径与展开态系列覆写修复 |
+| `markdown-echarts-py` | L0 | Python | `e7b05e84f075b3ee358353a77e1f1e77e50f94d8` | `0.1.0` (`main`) | Python ECharts 围栏校验、AI 图表工具与双语 i18n 基线 |
+| `markdown-mermaid-py` | L0 | Python | `28f7b2a8bfba1cd0c181e95aafce5b2bbab7b8a7` | `0.1.0` (`main`) | Python 零依赖 Mermaid 安全校验与引号保护基线 |
+| `markdown-themes` | L0 | Node | `cfabc96352bdf3d531894e3c96024ce7e753755d` | `v0.2.0-1-gcfabc96` | 含 `markdown-theme-slate` 在内的 15 套主题 |
+| `markdown-stream` | L0 | Node | `755066acb68580c1ddf744999b8365880915850c` | `v0.1.0` | 首个流式引擎发行基线 |
+| `markdown-block-styler` | L1 | Node | `5d031fba8cbdc789335fc7566ef422f0c9931d17` | `v0.1.0` | 首个块级注册表发行基线 |
+| `paging-engine` | L1 | Node | `622635d6b3602d75ad276635dd2f5b5234371fa4` | `v0.2.2` | 严格图表统计派生基线 |
+| `paging-pdf` | L2 | Node | `0f10b8fefea58eb0f069d175a9721de6e8aa6cb5` | `v0.2.0` | 独立导出驱动基线 |
 
 ## 二、公开 npm 包清单（共 25 个）
 
@@ -47,7 +49,14 @@
 
 > 注：以上合计 25 个公开 npm 包（`markdown-themes` 内含 1 个引擎包、1 个资产包与 15 个主题包）。
 
-## 三、跨仓依赖对齐说明
+## 三、公开 PyPI 包清单（共 2 个）
+
+| 所属仓库 | PyPI 分发名 | Import 命名空间 | 当前版本 | 备注 |
+| --- | --- | --- | --- | --- |
+| `markdown-echarts-py` | `tidaltolabs-markdown-echarts` | `tidaltolabs.markdown_echarts` | `0.1.0` | 待配置 PyPI OIDC Trusted Publisher 后打 tag 首发 |
+| `markdown-mermaid-py` | `tidaltolabs-markdown-mermaid` | `tidaltolabs.markdown_mermaid` | `0.1.0` | 待配置 PyPI OIDC Trusted Publisher 后打 tag 首发 |
+
+## 四、跨仓依赖对齐说明
 
 由 `pnpm run matrix` 自动检出的当前跨仓依赖：
 
