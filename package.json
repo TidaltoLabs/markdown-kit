@@ -1,0 +1,19 @@
+{
+  "name": "tidaltolabs-markdown-kit",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "TidaltoLabs Markdown 与文档引擎生态协同总仓",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "status": "node scripts/status.mjs",
+    "sync": "node scripts/sync.mjs",
+    "sync:remote": "node scripts/sync.mjs --remote",
+    "check": "node scripts/check.mjs",
+    "check:fast": "node scripts/check.mjs --fast",
+    "matrix": "node scripts/version-matrix.mjs",
+    "matrix:strict": "node scripts/version-matrix.mjs --strict"
+  }
+}

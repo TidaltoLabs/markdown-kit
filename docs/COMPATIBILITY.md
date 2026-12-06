@@ -1,0 +1,57 @@
+# 版本兼容矩阵
+
+最后更新：2026-12-06
+
+本文档记录 `markdown-kit` 当前锁定的各子仓库基线提交、对应标签、公开 npm 包清单及跨仓依赖对齐状态。
+
+## 一、子仓库基线指针
+
+| 子仓库 | 层级 | 锁定提交 | 标签 / 描述 | 说明 |
+| --- | --- | --- | --- | --- |
+| `markdown-echarts` | L0 | `66ee791458f4e176a584d140adab12d2ce5681bc` | `v0.5.3` | 自适应饼图半径与展开态系列覆写修复 |
+| `markdown-themes` | L0 | `cfabc96352bdf3d531894e3c96024ce7e753755d` | `v0.2.0-1-gcfabc96` | 含 `markdown-theme-slate` 在内的 15 套主题 |
+| `markdown-stream` | L0 | `755066acb68580c1ddf744999b8365880915850c` | `v0.1.0` | 首个流式引擎发行基线 |
+| `markdown-block-styler` | L1 | `5d031fba8cbdc789335fc7566ef422f0c9931d17` | `v0.1.0` | 首个块级注册表发行基线 |
+| `paging-engine` | L1 | `622635d6b3602d75ad276635dd2f5b5234371fa4` | `v0.2.2` | 严格图表统计派生基线 |
+| `paging-pdf` | L2 | `0f10b8fefea58eb0f069d175a9721de6e8aa6cb5` | `v0.2.0` | 独立导出驱动基线 |
+
+## 二、公开 npm 包清单（共 25 个）
+
+| 所属仓库 | 包名 | 当前版本 |
+| --- | --- | --- |
+| `markdown-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.3` |
+| `markdown-stream` | `@tidaltolabs/markdown-stream` | `0.1.0` |
+| `markdown-block-styler` | `@tidaltolabs/markdown-block-styler` | `0.1.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-themes-engine` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-assets` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-enterprise-red-simple` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-feasibility` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-regulation` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-report` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-github` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-gov-red-letter` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-gov-red-standard` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-pixyll` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-red-briefing` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-slate` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-blind` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-business-blue` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-classic` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-typora-like` | `0.2.0` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-whitey` | `0.2.0` |
+| `paging-engine` | `@tidaltolabs/paging-engine` | `0.2.2` |
+| `paging-engine` | `@tidaltolabs/markdown-paging` | `0.2.2` |
+| `paging-engine` | `@tidaltolabs/markdown-paging-echarts` | `0.2.2` |
+| `paging-engine` | `@tidaltolabs/markdown-paging-mermaid` | `0.2.2` |
+| `paging-pdf` | `@tidaltolabs/paging-pdf` | `0.2.0` |
+
+> 注：以上合计 25 个公开 npm 包（`markdown-themes` 内含 1 个引擎包、1 个资产包与 15 个主题包）。
+
+## 三、跨仓依赖对齐说明
+
+由 `pnpm run matrix` 自动检出的当前跨仓依赖：
+
+| 消费包 | 目标包 | 声明版本 | 生态最新 | 状态与备注 |
+| --- | --- | --- | --- | --- |
+| `@tidaltolabs/markdown-paging-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.0` | `0.5.3` | 精确锁定 `0.5.0`；宿主可通过 `pnpm.overrides` 统一提升 |
+| `@tidaltolabs/markdown-block-styler` | `@tidaltolabs/markdown-echarts` | `^0.5.2` | `0.5.3` | `devDependencies` 兼容范围，可于下次发版对齐 |

@@ -1,0 +1,24 @@
+[submodule "repos/markdown-block-styler"]
+	path = repos/markdown-block-styler
+	url = https://github.com/TidaltoLabs/markdown-block-styler.git
+	branch = main
+[submodule "repos/markdown-echarts"]
+	path = repos/markdown-echarts
+	url = https://github.com/TidaltoLabs/markdown-echarts.git
+	branch = main
+[submodule "repos/markdown-stream"]
+	path = repos/markdown-stream
+	url = https://github.com/TidaltoLabs/markdown-stream.git
+	branch = main
+[submodule "repos/markdown-themes"]
+	path = repos/markdown-themes
+	url = https://github.com/TidaltoLabs/markdown-themes.git
+	branch = main
+[submodule "repos/paging-engine"]
+	path = repos/paging-engine
+	url = https://github.com/TidaltoLabs/paging-engine.git
+	branch = main
+[submodule "repos/paging-pdf"]
+	path = repos/paging-pdf
+	url = https://github.com/TidaltoLabs/paging-pdf.git
+	branch = main

@@ -1,0 +1,175 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/** 总仓根目录绝对路径 */
+export const ROOT_DIR = path.resolve(__dirname, "..");
+
+/**
+ * 按依赖拓扑（L0 -> L1 -> L2）排序的子仓库清单。
+ *
+ * @typedef {Object} RepoMeta
+ * @property {string} name - 仓库名称与目录名
+ * @property {string} path - 相对总仓根目录的子模块路径
+ * @property {"L0"|"L1"|"L2"} layer - 依赖拓扑层级
+ * @property {"verify"|"check"} verifyScript - 标准完整门禁脚本名
+ * @property {string} description - 仓库职责简述
+ */
+
+/** @type {RepoMeta[]} */
+export const REPOS = [
+  {
+    name: "markdown-echarts",
+    path: "repos/markdown-echarts",
+    layer: "L0",
+    verifyScript: "verify",
+    description: "安全可验证的 ECharts YAML 围栏与浏览器 SVG/PNG 渲染库"
+  },
+  {
+    name: "markdown-themes",
+    path: "repos/markdown-themes",
+    layer: "L0",
+    verifyScript: "check",
+    description: "Markdown 主题引擎、公共资产与 15 套独立主题包"
+  },
+  {
+    name: "markdown-stream",
+    path: "repos/markdown-stream",
+    layer: "L0",
+    verifyScript: "verify",
+    description: "框架无关的流式增量分块、防闪烁修补与自定义围栏渲染引擎"
+  },
+  {
+    name: "markdown-block-styler",
+    path: "repos/markdown-block-styler",
+    layer: "L1",
+    verifyScript: "verify",
+    description: "markdown-it 声明式块级渲染注册表与可扩展自定义围栏插件"
+  },
+  {
+    name: "paging-engine",
+    path: "repos/paging-engine",
+    layer: "L1",
+    verifyScript: "check",
+    description: "基于 Paged.js 的浏览器分页引擎与 Markdown/图表/Mermaid 适配器"
+  },
+  {
+    name: "paging-pdf",
+    path: "repos/paging-pdf",
+    layer: "L2",
+    verifyScript: "check",
+    description: "基于分页结果的 Node.js (Playwright) 与 Electron PDF 导出驱动"
+  }
+];
+
+/**
+ * 获取子仓库绝对路径。
+ *
+ * @param {RepoMeta} repo - 子仓库元信息
+ * @returns {string} 子仓库目录绝对路径
+ */
+export function getRepoDir(repo) {
+  return path.join(ROOT_DIR, repo.path);
+}
+
+/**
+ * 判断子仓库是否已在本地检出初始化。
+ *
+ * @param {RepoMeta} repo - 子仓库元信息
+ * @returns {boolean} 已初始化返回 true
+ */
+export function isRepoInitialized(repo) {
+  const dir = getRepoDir(repo);
+  return existsSync(path.join(dir, ".git")) && existsSync(path.join(dir, "package.json"));
+}
+
+/**
+ * 同步执行 Git 命令并捕获标准输出。
+ *
+ * @param {string[]} args - Git 子命令及参数
+ * @param {string} [cwd=ROOT_DIR] - 工作目录
+ * @returns {{ ok: boolean, status: number, stdout: string, stderr: string }} 执行结果
+ */
+export function runGit(args, cwd = ROOT_DIR) {
+  const res = spawnSync("git", args, {
+    cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  return {
+    ok: res.status === 0,
+    status: res.status ?? 1,
+    stdout: (res.stdout ?? "").trimEnd(),
+    stderr: (res.stderr ?? "").trimEnd()
+  };
+}
+
+/**
+ * 从命令行参数中解析 `--repo <name1,name2>`（支持多次传入或逗号分隔），
+ * 返回筛选后的拓扑序子仓库列表。若未传 `--repo`，返回全部仓库。
+ *
+ * @param {string[]} argv - 命令行参数列表（不含 node 与脚本路径）
+ * @returns {RepoMeta[]} 筛选后的子仓库数组
+ */
+export function parseRepoFilter(argv) {
+  const requested = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--repo" && argv[i + 1]) {
+      requested.push(...argv[i + 1].split(",").map((s) => s.trim()).filter(Boolean));
+      i += 1;
+    } else if (arg.startsWith("--repo=")) {
+      requested.push(...arg.slice("--repo=".length).split(",").map((s) => s.trim()).filter(Boolean));
+    }
+  }
+
+  if (requested.length === 0) {
+    return REPOS;
+  }
+
+  const validNames = new Set(REPOS.map((r) => r.name));
+  const unknown = requested.filter((name) => !validNames.has(name));
+  if (unknown.length > 0) {
+    throw new Error(`未知子仓库名: ${unknown.join(", ")}。可选值: ${REPOS.map((r) => r.name).join(", ")}`);
+  }
+
+  const selectedSet = new Set(requested);
+  return REPOS.filter((r) => selectedSet.has(r.name));
+}
+
+/**
+ * 将字符串按等宽控制台习惯对齐输出简单表格。
+ *
+ * @param {string[]} headers - 表头列
+ * @param {string[][]} rows - 数据行
+ */
+export function printTable(headers, rows) {
+  // 计算文本显示宽度（宽字符按 2 列计算，便于中英文混排对齐）
+  const displayWidth = (text) => {
+    let width = 0;
+    for (const ch of String(text)) {
+      const code = ch.codePointAt(0) ?? 0;
+      width += code > 0xff ? 2 : 1;
+    }
+    return width;
+  };
+  const padEndDisplay = (text, targetWidth) => {
+    const str = String(text);
+    const diff = Math.max(0, targetWidth - displayWidth(str));
+    return str + " ".repeat(diff);
+  };
+
+  const widths = headers.map((h, col) =>
+    Math.max(displayWidth(h), ...rows.map((r) => displayWidth(r[col] ?? "")))
+  );
+
+  const formatRow = (cols) => cols.map((c, i) => padEndDisplay(c ?? "", widths[i])).join("  ");
+  console.log(formatRow(headers));
+  console.log(widths.map((w) => "-".repeat(w)).join("  "));
+  for (const row of rows) {
+    console.log(formatRow(row));
+  }
+}
