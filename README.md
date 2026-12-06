@@ -83,6 +83,7 @@ pnpm run sync
 | `pnpm run sync:remote` | 存在干净工作区检查的前提下，批量从远端 `main` 拉取子仓最新提交 |
 | `pnpm run check` | 按 `L0 -> L1 -> L2` 拓扑顺序运行各子仓完整门禁（Node 走 `pnpm`，Python 走 `uv`） |
 | `pnpm run check:fast` | 快速模式：Node 仅跑 `typecheck` 与 `test`，Python 仅跑 `mypy` 与 `pytest` |
+| `pnpm run contract` | 执行 ECharts v1 跨语言黄金契约校验（比对前端与 Python 双端解析与拦截一致性） |
 | `pnpm run matrix` | 扫描全生态公开 npm 包（25 个）与 PyPI 包（2 个）并检测跨仓依赖漂移 |
 | `pnpm run matrix:strict` | 与 `matrix` 相同，存在跨仓版本漂移时返回非零退出码 |
 
@@ -92,6 +93,7 @@ pnpm run sync
 node scripts/status.mjs --runtime python
 node scripts/check.mjs --repo markdown-echarts-py,markdown-mermaid-py
 node scripts/check.mjs --runtime node --fast
+node scripts/contract-check.mjs --build
 node scripts/sync.mjs --remote --repo markdown-themes
 ```
 

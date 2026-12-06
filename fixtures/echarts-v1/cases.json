@@ -1,0 +1,132 @@
+{
+  "protocol": "echarts-v1",
+  "description": "TidaltoLabs 前端 (@tidaltolabs/markdown-echarts) 与 Python (tidaltolabs-markdown-echarts) 跨语言共享黄金契约测试用例",
+  "cases": [
+    {
+      "id": "valid-basic-line",
+      "description": "合法基础折线图与标准围栏元数据",
+      "expectOk": true,
+      "expectedChartType": "line",
+      "yaml": "version: 1\nheight: 80mm\ntheme: document\ncaption: 月度活跃趋势\noption:\n  xAxis:\n    type: category\n    data: ['10月', '11月']\n  yAxis:\n    type: value\n  series:\n    - type: line\n      data: [120, 180]\n"
+    },
+    {
+      "id": "valid-advanced-radar",
+      "description": "合法雷达图含非空 indicator",
+      "expectOk": true,
+      "expectedChartType": "radar",
+      "yaml": "version: 1\ntheme: editorial\noption:\n  radar:\n    indicator:\n      - name: 质量\n        max: 100\n      - name: 效率\n        max: 100\n  series:\n    - type: radar\n      data:\n        - name: 均值\n          value: [88, 92]\n"
+    },
+    {
+      "id": "valid-advanced-sankey",
+      "description": "合法桑基图节点与边引用",
+      "expectOk": true,
+      "expectedChartType": "sankey",
+      "yaml": "version: 1\noption:\n  series:\n    - type: sankey\n      data:\n        - name: 源层\n        - name: 汇总层\n      links:\n        - source: 源层\n          target: 汇总层\n          value: 42\n"
+    },
+    {
+      "id": "valid-dataset-ref",
+      "description": "合法 dataset.source 引用与自动坐标轴补齐",
+      "expectOk": true,
+      "expectedChartType": "bar",
+      "yaml": "version: 1\noption:\n  dataset:\n    source:\n      - ['区域', '销量']\n      - ['华北', 120]\n      - ['华东', 150]\n  series:\n    - type: bar\n      datasetIndex: 0\n"
+    },
+    {
+      "id": "valid-benign-equals-text",
+      "description": "合法业务文本含等号（不误伤为事件处理器）",
+      "expectOk": true,
+      "expectedChartType": "bar",
+      "yaml": "version: 1\noption:\n  title:\n    text: 'component=redis metrics (seconds=30)'\n  series:\n    - type: bar\n      data: [10, 20]\n"
+    },
+    {
+      "id": "reject-yaml-alias-anchor",
+      "description": "拒绝 YAML 锚点与别名",
+      "expectOk": false,
+      "expectedCodes": ["YAML_ANCHOR_NOT_ALLOWED", "YAML_ALIAS_NOT_ALLOWED"],
+      "yaml": "option:\n  x: &a [1, 2]\n  series:\n    - type: bar\n      data: *a\n"
+    },
+    {
+      "id": "reject-yaml-explicit-tag",
+      "description": "拒绝 YAML 显式标签",
+      "expectOk": false,
+      "expectedCodes": ["YAML_TAG_NOT_ALLOWED"],
+      "yaml": "option:\n  title:\n    text: !!str ok\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-yaml-duplicate-key",
+      "description": "拒绝 YAML 重复键",
+      "expectOk": false,
+      "expectedCodes": ["INVALID_YAML"],
+      "yaml": "version: 1\nversion: 1\noption:\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-invalid-version",
+      "description": "拒绝非 version=1 的围栏版本",
+      "expectOk": false,
+      "expectedCodes": ["INVALID_PROTOCOL"],
+      "yaml": "version: 2\noption:\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-invalid-height",
+      "description": "拒绝无单位或非法 height 字段",
+      "expectOk": false,
+      "expectedCodes": ["INVALID_PROTOCOL"],
+      "yaml": "version: 1\nheight: 360\noption:\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-unknown-theme",
+      "description": "拒绝未定义的围栏主题名",
+      "expectOk": false,
+      "expectedCodes": ["INVALID_PROTOCOL", "UNKNOWN_THEME"],
+      "yaml": "version: 1\ntheme: default\noption:\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-forbidden-constructor",
+      "description": "拒绝原型污染属性 constructor",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_OPTION"],
+      "yaml": "version: 1\noption:\n  constructor:\n    admin: true\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-forbidden-render-item",
+      "description": "拒绝禁止属性 renderItem",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_OPTION"],
+      "yaml": "version: 1\noption:\n  series:\n    - type: bar\n      renderItem: 'customFn'\n      data: [1]\n"
+    },
+    {
+      "id": "reject-unsafe-javascript-url",
+      "description": "拒绝 javascript: 危险协议",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_OPTION"],
+      "yaml": "version: 1\noption:\n  backgroundColor: 'javascript:alert(1)'\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-formatter-html",
+      "description": "拒绝包含 HTML 标签的 formatter 模板",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_OPTION"],
+      "yaml": "version: 1\noption:\n  tooltip:\n    formatter: '<b>{b}</b>'\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-toolbox-non-whitelisted",
+      "description": "拒绝非白名单 toolbox.feature",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_OPTION"],
+      "yaml": "version: 1\noption:\n  toolbox:\n    feature:\n      customEvil: {}\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-unknown-top-level-key",
+      "description": "拒绝非白名单顶层 option 键",
+      "expectOk": false,
+      "expectedCodes": ["INVALID_OPTION"],
+      "yaml": "version: 1\noption:\n  unknownTopKey: 1\n  series:\n    - type: bar\n      data: [1]\n"
+    },
+    {
+      "id": "reject-radar-missing-indicator",
+      "description": "拒绝缺少 radar.indicator 的雷达图",
+      "expectOk": false,
+      "expectedCodes": ["INVALID_OPTION"],
+      "yaml": "version: 1\noption:\n  series:\n    - type: radar\n      data:\n        - value: [1, 2]\n"
+    }
+  ]
+}
