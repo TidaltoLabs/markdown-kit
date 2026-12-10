@@ -85,6 +85,14 @@ export const REPOS = [
     runtime: "node",
     verifyScript: "check",
     description: "基于分页结果的 Node.js (Playwright) 与 Electron PDF 导出驱动"
+  },
+  {
+    name: "markdown-document",
+    path: "repos/markdown-document",
+    layer: "L2",
+    runtime: "node",
+    verifyScript: "check",
+    description: "宿主无关导出配置、语义文档结构、安全渲染与分页运行时共享核心"
   }
 ];
 

@@ -1,6 +1,6 @@
 # 版本兼容矩阵
 
-最后更新：2026-12-07
+最后更新：2026-12-10
 
 本文档记录 `markdown-kit` 当前锁定的各子仓库基线提交、对应标签、公开 npm / PyPI 包清单及跨仓依赖对齐状态。
 
@@ -16,8 +16,9 @@
 | `markdown-block-styler` | L1 | Node | `5d031fba8cbdc789335fc7566ef422f0c9931d17` | `v0.1.0` | 首个块级注册表发行基线 |
 | `paging-engine` | L1 | Node | `622635d6b3602d75ad276635dd2f5b5234371fa4` | `v0.2.2` | 严格图表统计派生基线 |
 | `paging-pdf` | L2 | Node | `0f10b8fefea58eb0f069d175a9721de6e8aa6cb5` | `v0.2.0` | 独立导出驱动基线 |
+| `markdown-document` | L2 | Node | `ba4fbac4b829c5e1308fbced5cc4c3139bfd3ef4` | `v0.1.0` | 宿主无关配置、语义建模、安全渲染与分页运行时核心（npm 正式包 `0.1.0`） |
 
-## 二、公开 npm 包清单（共 25 个）
+## 二、公开 npm 包清单（共 26 个）
 
 | 所属仓库 | 包名 | 当前版本 |
 | --- | --- | --- |
@@ -46,8 +47,9 @@
 | `paging-engine` | `@tidaltolabs/markdown-paging-echarts` | `0.2.2` |
 | `paging-engine` | `@tidaltolabs/markdown-paging-mermaid` | `0.2.2` |
 | `paging-pdf` | `@tidaltolabs/paging-pdf` | `0.2.0` |
+| `markdown-document` | `@tidaltolabs/markdown-document` | `0.1.0` |
 
-> 注：以上合计 25 个公开 npm 包（`markdown-themes` 内含 1 个引擎包、1 个资产包与 15 个主题包）。
+> 注：以上合计 26 个公开 npm 包（`markdown-themes` 内含 1 个引擎包、1 个资产包与 15 个主题包）。
 
 ## 三、公开 PyPI 包清单（共 2 个）
 
