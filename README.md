@@ -4,7 +4,7 @@ TidaltoLabs Markdown 与文档引擎生态协同总仓。用于统一聚合、�
 
 > 本仓库仅作为多仓聚合与协同入口（`private: true`），不合并各子仓库 Git 历史，也不直接发布包。各组件仓库继续保持独立 CI、版本标签与 npm / PyPI 发包节奏。
 
-## 收编子仓库一览（共 9 个）
+## 收编子仓库一览（共 10 个）
 
 | 仓库 | 层级 | 运行时 | 路径 | 职责说明 |
 | --- | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ TidaltoLabs Markdown 与文档引擎生态协同总仓。用于统一聚合、�
 | [paging-engine](https://github.com/TidaltoLabs/paging-engine) | L1 | Node | `repos/paging-engine` | 基于 Paged.js 的浏览器分页引擎与 Markdown/图表/Mermaid 适配器 |
 | [paging-pdf](https://github.com/TidaltoLabs/paging-pdf) | L2 | Node | `repos/paging-pdf` | 基于分页结果的 Node.js (Playwright) 与 Electron PDF 导出驱动 |
 | [markdown-document](https://github.com/TidaltoLabs/markdown-document) | L2 | Node | `repos/markdown-document` | 宿主无关 ExportConfig v4、语义文档结构、安全渲染与分页运行时共享核心 |
+| [markdown-docx](https://github.com/TidaltoLabs/markdown-docx) | L2 | Node | `repos/markdown-docx` | 宿主无关 DOCX 协议、CSS 主题 Token 归一化、OOXML 变换与 Pandoc 运行时 |
 
 ## 依赖拓扑
 
@@ -38,6 +39,7 @@ flowchart TB
     subgraph L2["L2 · 导出驱动与文档核心层"]
         Pdf["paging-pdf · PDF 打印驱动"]
         Doc["markdown-document · 配置/语义/渲染/运行时核心"]
+        Docx["markdown-docx · OOXML/主题Token/Pandoc核心"]
     end
 
     ECharts -. "v1 围栏协议同源" .- EChartsPy
@@ -48,6 +50,8 @@ flowchart TB
     Themes --> Doc
     Styler --> Doc
     Paging --> Doc
+    Doc --> Docx
+    Paging -. "browser peer" .-> Docx
 
     subgraph Hosts["下游宿主（按包管理锁文件消费）"]
         MorphDoc["MorphDoc（npm 消费）"]
@@ -61,6 +65,7 @@ flowchart TB
     L1 --> MorphDoc
     L2 --> MorphDoc
     Doc --> Server
+    Docx --> Server
     Pdf --> Server
     Themes --> Server
     EChartsPy --> PyHost
@@ -88,13 +93,13 @@ pnpm run sync
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm run status` | 查看全部 9 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
+| `pnpm run status` | 查看全部 10 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
 | `pnpm run sync` | 将子仓恢复对齐到总仓锁定的基准提交 |
 | `pnpm run sync:remote` | 存在干净工作区检查的前提下，批量从远端 `main` 拉取子仓最新提交 |
 | `pnpm run check` | 按 `L0 -> L1 -> L2` 拓扑顺序运行各子仓完整门禁（Node 走 `pnpm`，Python 走 `uv`） |
 | `pnpm run check:fast` | 快速模式：Node 仅跑 `typecheck` 与 `test`，Python 仅跑 `mypy` 与 `pytest` |
 | `pnpm run contract` | 执行 ECharts v1 跨语言黄金契约校验（比对前端与 Python 双端解析与拦截一致性） |
-| `pnpm run matrix` | 扫描全生态公开 npm 包（26 个）与 PyPI 包（2 个）并检测跨仓依赖漂移 |
+| `pnpm run matrix` | 扫描全生态公开 npm 包（27 个）与 PyPI 包（2 个）并检测跨仓依赖漂移 |
 | `pnpm run matrix:strict` | 与 `matrix` 相同，存在跨仓版本漂移时返回非零退出码 |
 
 常用分仓与分运行时筛选示例：
