@@ -4,7 +4,7 @@ TidaltoLabs Markdown 与文档引擎生态协同总仓。用于统一聚合、�
 
 > 本仓库仅作为多仓聚合与协同入口（`private: true`），不合并各子仓库 Git 历史，也不直接发布包。各组件仓库继续保持独立 CI、版本标签与 npm / PyPI 发包节奏。
 
-## 收编子仓库一览（共 10 个）
+## 收编子仓库一览（共 11 个）
 
 | 仓库 | 层级 | 运行时 | 路径 | 职责说明 |
 | --- | --- | --- | --- | --- |
@@ -13,10 +13,11 @@ TidaltoLabs Markdown 与文档引擎生态协同总仓。用于统一聚合、�
 | [markdown-mermaid-py](https://github.com/TidaltoLabs/markdown-mermaid-py) | L0 | Python | `repos/markdown-mermaid-py` | 面向 AI 与 Markdown 的 Mermaid 安全校验与引号保护工具包（PyPI: `tidaltolabs-markdown-mermaid`） |
 | [markdown-themes](https://github.com/TidaltoLabs/markdown-themes) | L0 | Node | `repos/markdown-themes` | Markdown 主题引擎、公共资产与 15 套独立主题包 |
 | [markdown-stream](https://github.com/TidaltoLabs/markdown-stream) | L0 | Node | `repos/markdown-stream` | 框架无关的流式增量分块、防闪烁修补与自定义围栏渲染引擎 |
+| [markdown-font-pack](https://github.com/TidaltoLabs/markdown-font-pack) | L0 | Node | `repos/markdown-font-pack` | 宿主无关的受校验字体包协议、安全加载注册表与离线打包工具 |
 | [markdown-block-styler](https://github.com/TidaltoLabs/markdown-block-styler) | L1 | Node | `repos/markdown-block-styler` | markdown-it 声明式块级渲染注册表与可扩展自定义围栏插件 |
 | [paging-engine](https://github.com/TidaltoLabs/paging-engine) | L1 | Node | `repos/paging-engine` | 基于 Paged.js 的浏览器分页引擎与 Markdown/图表/Mermaid 适配器 |
 | [paging-pdf](https://github.com/TidaltoLabs/paging-pdf) | L2 | Node | `repos/paging-pdf` | 基于分页结果的 Node.js (Playwright) 与 Electron PDF 导出驱动 |
-| [markdown-document](https://github.com/TidaltoLabs/markdown-document) | L2 | Node | `repos/markdown-document` | 宿主无关 ExportConfig v4、语义文档结构、安全渲染与分页运行时共享核心 |
+| [markdown-document](https://github.com/TidaltoLabs/markdown-document) | L2 | Node | `repos/markdown-document` | 宿主无关 ExportConfig v4、语义文档结构、安全渲染与连续/分页双模式运行时 |
 | [markdown-docx](https://github.com/TidaltoLabs/markdown-docx) | L2 | Node | `repos/markdown-docx` | 宿主无关 DOCX 协议、CSS 主题 Token 归一化、OOXML 变换与 Pandoc 运行时 |
 
 ## 依赖拓扑
@@ -29,6 +30,7 @@ flowchart TB
         MermaidPy["markdown-mermaid-py · Python Mermaid 校验与保护"]
         Themes["markdown-themes · 主题引擎与主题包"]
         Stream["markdown-stream · 流式增量引擎"]
+        FontPack["markdown-font-pack · 受校验字体包协议与打包"]
     end
 
     subgraph L1["L1 · 编排与扩展层"]
@@ -68,6 +70,9 @@ flowchart TB
     Docx --> Server
     Pdf --> Server
     Themes --> Server
+    FontPack --> MorphDoc
+    FontPack --> Server
+    FontPack -. "optional peer" .-> Docx
     EChartsPy --> PyHost
     MermaidPy --> PyHost
 ```
@@ -93,7 +98,7 @@ pnpm run sync
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm run status` | 查看全部 10 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
+| `pnpm run status` | 查看全部 11 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
 | `pnpm run sync` | 将子仓恢复对齐到总仓锁定的基准提交 |
 | `pnpm run sync:remote` | 存在干净工作区检查的前提下，批量从远端 `main` 拉取子仓最新提交 |
 | `pnpm run check` | 按 `L0 -> L1 -> L2` 拓扑顺序运行各子仓完整门禁（Node 走 `pnpm`，Python 走 `uv`） |

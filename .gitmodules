@@ -38,3 +38,7 @@
 	path = repos/markdown-mermaid-py
 	url = https://github.com/TidaltoLabs/markdown-mermaid-py.git
 	branch = main
+[submodule "repos/markdown-font-pack"]
+	path = repos/markdown-font-pack
+	url = https://github.com/TidaltoLabs/markdown-font-pack.git
+	branch = main

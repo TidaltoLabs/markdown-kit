@@ -63,6 +63,14 @@ export const REPOS = [
     description: "框架无关的流式增量分块、防闪烁修补与自定义围栏渲染引擎"
   },
   {
+    name: "markdown-font-pack",
+    path: "repos/markdown-font-pack",
+    layer: "L0",
+    runtime: "node",
+    verifyScript: "check",
+    description: "宿主无关的受校验字体包协议、安全加载注册表与离线打包工具"
+  },
+  {
     name: "markdown-block-styler",
     path: "repos/markdown-block-styler",
     layer: "L1",
