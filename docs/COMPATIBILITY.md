@@ -16,7 +16,7 @@
 | `markdown-block-styler` | L1 | Node | `5d031fba8cbdc789335fc7566ef422f0c9931d17` | `v0.1.0` | 首个块级注册表发行基线 |
 | `paging-engine` | L1 | Node | `622635d6b3602d75ad276635dd2f5b5234371fa4` | `v0.2.2` | 严格图表统计派生基线 |
 | `paging-pdf` | L2 | Node | `0f10b8fefea58eb0f069d175a9721de6e8aa6cb5` | `v0.2.0` | 独立导出驱动基线 |
-| `markdown-document` | L2 | Node | `ba4fbac4b829c5e1308fbced5cc4c3139bfd3ef4` | `v0.1.0` | 宿主无关配置、语义建模、安全渲染与分页运行时核心（npm 正式包 `0.1.0`） |
+| `markdown-document` | L2 | Node | `5b51de4ac17950a831600e86d91d4ca25ec8a645` | `v0.1.0` | 宿主无关配置、语义建模、安全渲染与分页运行时核心（npm 正式包 `0.1.0`） |
 
 ## 二、公开 npm 包清单（共 26 个）
 
