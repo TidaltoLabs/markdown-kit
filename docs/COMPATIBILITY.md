@@ -1,6 +1,6 @@
 # 版本兼容矩阵
 
-最后更新：2026-12-10
+最后更新：2026-12-11
 
 本文档记录 `markdown-kit` 当前锁定的各子仓库基线提交、对应标签、公开 npm / PyPI 包清单及跨仓依赖对齐状态。
 
@@ -11,6 +11,9 @@
 | `markdown-echarts` | L0 | Node | `66ee791458f4e176a584d140adab12d2ce5681bc` | `v0.5.3` | 自适应饼图半径与展开态系列覆写修复 |
 | `markdown-echarts-py` | L0 | Python | `0e570d8af46f4b6307ba6e8f340cfddc9f23c8a8` | `v0.1.0` | Python ECharts 围栏校验、AI 图表工具与双语 i18n 基线 |
 | `markdown-mermaid-py` | L0 | Python | `4183c8263b5f59174a1b6263c7fc601bd50afb0c` | `v0.1.0` | Python 零依赖 Mermaid 安全校验与引号保护基线 |
+| `morphdoc-py` | L0 | Python | `main` | `v0.1.0` | `morphdoc-server` 异步 Python SDK（分页 HTML 预览 / PDF / DOCX） |
+| `markdown-mermaid` | L0 | Node | `main` | `v0.1.0` | Mermaid 安全沙箱校验、ELK 降级 Dagre 与串行渲染队列 |
+| `table-export` | L0 | Node | `main` | `v0.1.0` | 零运行时依赖通用 CSV / OOXML XLSX 表格导出库 |
 | `markdown-themes` | L0 | Node | `cfabc96352bdf3d531894e3c96024ce7e753755d` | `v0.2.0-1-gcfabc96` | 含 `markdown-theme-slate` 在内的 15 套主题 |
 | `markdown-stream` | L0 | Node | `755066acb68580c1ddf744999b8365880915850c` | `v0.1.0` | 首个流式引擎发行基线 |
 | `markdown-block-styler` | L1 | Node | `5d031fba8cbdc789335fc7566ef422f0c9931d17` | `v0.1.0` | 首个块级注册表发行基线 |
@@ -19,7 +22,7 @@
 | `markdown-document` | L2 | Node | `3142ce1c7e38a30d89b616ee8665647ee78bc648` | `v0.1.1` | 对齐 `@mdit/plugin-tex@1.0.2` + `katex@0.19.1`（npm 正式包 `0.1.1`） |
 | `markdown-docx` | L2 | Node | `8fe83ef7413cd568ce7c8b693d8c37971f2ee054` | `v0.1.0` | 宿主无关 DOCX 协议、主题 Token、OOXML 变换与 Pandoc 运行时（npm 正式包 `0.1.0`） |
 
-## 二、公开 npm 包清单（共 27 个）
+## 二、公开 npm 包清单（共 30 个）
 
 | 所属仓库 | 包名 | 当前版本 |
 | --- | --- | --- |
@@ -50,15 +53,18 @@
 | `paging-pdf` | `@tidaltolabs/paging-pdf` | `0.2.0` |
 | `markdown-document` | `@tidaltolabs/markdown-document` | `0.1.1` |
 | `markdown-docx` | `@tidaltolabs/markdown-docx` | `0.1.0` |
+| `markdown-mermaid` | `@tidaltolabs/markdown-mermaid` | `0.1.0` |
+| `table-export` | `@tidaltolabs/table-export` | `0.1.0` |
 
-> 注：以上合计 27 个公开 npm 包（`markdown-themes` 内含 1 个引擎包、1 个资产包与 15 个主题包）。
+> 注：以上合计 30 个公开 npm 包（`markdown-themes` 内含 1 个引擎包、1 个资产包与 15 个主题包）。
 
-## 三、公开 PyPI 包清单（共 2 个）
+## 三、公开 PyPI 包清单（共 3 个）
 
 | 所属仓库 | PyPI 分发名 | Import 命名空间 | 当前版本 | 备注 |
 | --- | --- | --- | --- | --- |
 | `markdown-echarts-py` | `tidaltolabs-markdown-echarts` | `tidaltolabs.markdown_echarts` | `0.1.0` | 已通过 PyPI OIDC 正式发布 `v0.1.0` |
 | `markdown-mermaid-py` | `tidaltolabs-markdown-mermaid` | `tidaltolabs.markdown_mermaid` | `0.1.0` | 已通过 PyPI OIDC 正式发布 `v0.1.0` |
+| `morphdoc-py` | `tidaltolabs-morphdoc` | `tidaltolabs.morphdoc` | `0.1.0` | 已通过 PyPI OIDC 正式发布 `v0.1.0` |
 
 ## 四、跨仓依赖对齐说明
 

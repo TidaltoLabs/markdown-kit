@@ -71,6 +71,30 @@ export const REPOS = [
     description: "宿主无关的受校验字体包协议、安全加载注册表与离线打包工具"
   },
   {
+    name: "morphdoc-py",
+    path: "repos/morphdoc-py",
+    layer: "L0",
+    runtime: "python",
+    verifyScript: "pytest",
+    description: "morphdoc-server 异步 Python SDK（分页 HTML 预览、PDF/DOCX 渲染与异步任务）"
+  },
+  {
+    name: "markdown-mermaid",
+    path: "repos/markdown-mermaid",
+    layer: "L0",
+    runtime: "node",
+    verifyScript: "check",
+    description: "面向 AI 与 Markdown 工作台的 Mermaid 安全沙箱校验、ELK 降级 Dagre 与串行渲染队列"
+  },
+  {
+    name: "table-export",
+    path: "repos/table-export",
+    layer: "L0",
+    runtime: "node",
+    verifyScript: "check",
+    description: "零运行时依赖的浏览器与 Node 通用 CSV/XLSX 表格导出库"
+  },
+  {
     name: "markdown-block-styler",
     path: "repos/markdown-block-styler",
     layer: "L1",

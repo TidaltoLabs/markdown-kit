@@ -4,13 +4,16 @@ TidaltoLabs Markdown 与文档引擎生态协同总仓。用于统一聚合、�
 
 > 本仓库仅作为多仓聚合与协同入口（`private: true`），不合并各子仓库 Git 历史，也不直接发布包。各组件仓库继续保持独立 CI、版本标签与 npm / PyPI 发包节奏。
 
-## 收编子仓库一览（共 11 个）
+## 收编子仓库一览（共 14 个）
 
 | 仓库 | 层级 | 运行时 | 路径 | 职责说明 |
 | --- | --- | --- | --- | --- |
 | [markdown-echarts](https://github.com/TidaltoLabs/markdown-echarts) | L0 | Node | `repos/markdown-echarts` | 安全可验证的 ECharts YAML 围栏与浏览器 SVG/PNG 渲染库 |
 | [markdown-echarts-py](https://github.com/TidaltoLabs/markdown-echarts-py) | L0 | Python | `repos/markdown-echarts-py` | 安全可验证的 ECharts Markdown 围栏解析与 AI 图表工具包（PyPI: `tidaltolabs-markdown-echarts`） |
 | [markdown-mermaid-py](https://github.com/TidaltoLabs/markdown-mermaid-py) | L0 | Python | `repos/markdown-mermaid-py` | 面向 AI 与 Markdown 的 Mermaid 安全校验与引号保护工具包（PyPI: `tidaltolabs-markdown-mermaid`） |
+| [morphdoc-py](https://github.com/TidaltoLabs/morphdoc-py) | L0 | Python | `repos/morphdoc-py` | morphdoc-server 异步 Python SDK（PyPI: `tidaltolabs-morphdoc`） |
+| [markdown-mermaid](https://github.com/TidaltoLabs/markdown-mermaid) | L0 | Node | `repos/markdown-mermaid` | Mermaid 安全沙箱校验、ELK 降级 Dagre 与串行渲染队列（npm: `@tidaltolabs/markdown-mermaid`） |
+| [table-export](https://github.com/TidaltoLabs/table-export) | L0 | Node | `repos/table-export` | 零运行时依赖通用 CSV/XLSX 表格导出库（npm: `@tidaltolabs/table-export`） |
 | [markdown-themes](https://github.com/TidaltoLabs/markdown-themes) | L0 | Node | `repos/markdown-themes` | Markdown 主题引擎、公共资产与 15 套独立主题包 |
 | [markdown-stream](https://github.com/TidaltoLabs/markdown-stream) | L0 | Node | `repos/markdown-stream` | 框架无关的流式增量分块、防闪烁修补与自定义围栏渲染引擎 |
 | [markdown-font-pack](https://github.com/TidaltoLabs/markdown-font-pack) | L0 | Node | `repos/markdown-font-pack` | 宿主无关的受校验字体包协议、安全加载注册表与离线打包工具 |
@@ -98,13 +101,13 @@ pnpm run sync
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm run status` | 查看全部 11 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
+| `pnpm run status` | 查看全部 14 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
 | `pnpm run sync` | 将子仓恢复对齐到总仓锁定的基准提交 |
 | `pnpm run sync:remote` | 存在干净工作区检查的前提下，批量从远端 `main` 拉取子仓最新提交 |
 | `pnpm run check` | 按 `L0 -> L1 -> L2` 拓扑顺序运行各子仓完整门禁（Node 走 `pnpm`，Python 走 `uv`） |
 | `pnpm run check:fast` | 快速模式：Node 仅跑 `typecheck` 与 `test`，Python 仅跑 `mypy` 与 `pytest` |
 | `pnpm run contract` | 执行 ECharts v1 跨语言黄金契约校验（比对前端与 Python 双端解析与拦截一致性） |
-| `pnpm run matrix` | 扫描全生态公开 npm 包（27 个）与 PyPI 包（2 个）并检测跨仓依赖漂移 |
+| `pnpm run matrix` | 扫描全生态公开 npm 包与 PyPI 包并检测跨仓依赖漂移 |
 | `pnpm run matrix:strict` | 与 `matrix` 相同，存在跨仓版本漂移时返回非零退出码 |
 
 常用分仓与分运行时筛选示例：

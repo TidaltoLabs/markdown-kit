@@ -42,3 +42,17 @@
 	path = repos/markdown-font-pack
 	url = https://github.com/TidaltoLabs/markdown-font-pack.git
 	branch = main
+[submodule "repos/morphdoc-py"]
+	path = repos/morphdoc-py
+	url = https://github.com/TidaltoLabs/morphdoc-py.git
+	branch = main
+[submodule "repos/markdown-mermaid"]
+	path = repos/markdown-mermaid
+	url = https://github.com/TidaltoLabs/markdown-mermaid.git
+	branch = main
+[submodule "repos/table-export"]
+	path = repos/table-export
+	url = https://github.com/TidaltoLabs/table-export.git
+	branch = main
+[submodule "repos.table-export"]
+	branch = main
