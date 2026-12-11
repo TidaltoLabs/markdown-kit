@@ -8,51 +8,53 @@
 
 | 子仓库 | 层级 | 运行时 | 锁定提交 | 标签 / 描述 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `markdown-echarts` | L0 | Node | `66ee791458f4e176a584d140adab12d2ce5681bc` | `v0.5.3` | 自适应饼图半径与展开态系列覆写修复 |
+| `markdown-echarts` | L0 | Node | `73975bf081b3da7dd503bdee64c91a330fecd350` | `v0.5.4` | 接入 npm OIDC 溯源发布并补齐自动 GitHub Release（基于 `v0.5.3` 自适应布局基线） |
 | `markdown-echarts-py` | L0 | Python | `0e570d8af46f4b6307ba6e8f340cfddc9f23c8a8` | `v0.1.0` | Python ECharts 围栏校验、AI 图表工具与双语 i18n 基线 |
 | `markdown-mermaid-py` | L0 | Python | `4183c8263b5f59174a1b6263c7fc601bd50afb0c` | `v0.1.0` | Python 零依赖 Mermaid 安全校验与引号保护基线 |
-| `morphdoc-py` | L0 | Python | `main` | `v0.1.0` | `morphdoc-server` 异步 Python SDK（分页 HTML 预览 / PDF / DOCX） |
-| `markdown-mermaid` | L0 | Node | `main` | `v0.1.0` | Mermaid 安全沙箱校验、ELK 降级 Dagre 与串行渲染队列 |
-| `table-export` | L0 | Node | `main` | `v0.1.0` | 零运行时依赖通用 CSV / OOXML XLSX 表格导出库 |
-| `markdown-themes` | L0 | Node | `cfabc96352bdf3d531894e3c96024ce7e753755d` | `v0.2.0-1-gcfabc96` | 含 `markdown-theme-slate` 在内的 15 套主题 |
-| `markdown-stream` | L0 | Node | `755066acb68580c1ddf744999b8365880915850c` | `v0.1.0` | 首个流式引擎发行基线 |
-| `markdown-block-styler` | L1 | Node | `5d031fba8cbdc789335fc7566ef422f0c9931d17` | `v0.1.0` | 首个块级注册表发行基线 |
-| `paging-engine` | L1 | Node | `622635d6b3602d75ad276635dd2f5b5234371fa4` | `v0.2.2` | 严格图表统计派生基线 |
-| `paging-pdf` | L2 | Node | `0f10b8fefea58eb0f069d175a9721de6e8aa6cb5` | `v0.2.0` | 独立导出驱动基线 |
-| `markdown-document` | L2 | Node | `3142ce1c7e38a30d89b616ee8665647ee78bc648` | `v0.1.1` | 对齐 `@mdit/plugin-tex@1.0.2` + `katex@0.19.1`（npm 正式包 `0.1.1`） |
-| `markdown-docx` | L2 | Node | `8fe83ef7413cd568ce7c8b693d8c37971f2ee054` | `v0.1.0` | 宿主无关 DOCX 协议、主题 Token、OOXML 变换与 Pandoc 运行时（npm 正式包 `0.1.0`） |
+| `morphdoc-py` | L0 | Python | `995deb9f2678948b16f705fa96dffd4fd01357a7` | `v0.1.0` | `morphdoc-server` 异步 Python SDK（分页 HTML 预览 / PDF / DOCX） |
+| `markdown-mermaid` | L0 | Node | `8ae2439ff679a6639085d27193b9a55f659329b2` | `v0.1.0` | Mermaid 安全沙箱校验、ELK 降级 Dagre 与串行渲染队列 |
+| `table-export` | L0 | Node | `10a222d3e88f58f9104eb8910f3dab69fe24cc0d` | `v0.1.0` | 零运行时依赖通用 CSV / OOXML XLSX 表格导出库 |
+| `markdown-themes` | L0 | Node | `51f8fd704f07d5e92f235edadf372c00d4aa405a` | `v0.2.1` | 17 个主题与引擎包（含 `markdown-theme-slate`）并启用 npm OIDC 拓扑发布 |
+| `markdown-stream` | L0 | Node | `61de0562b1d77fa31997e9f5c9b6e8218bed9986` | `v0.2.0` | 新增 `parseRichStreamSegments()`、`DEFAULT_AGENT_*` 规则及 npm OIDC 发布 |
+| `markdown-font-pack` | L0 | Node | `84b4d1b58409bea05dc5faa15ca5016d9e525eb4` | `v0.1.0` | 宿主无关受校验字体包协议、安全加载注册表与 CLI 打包 |
+| `markdown-block-styler` | L1 | Node | `f3bdde7d6bd8def0f8ce4c16a1fb07c661bca723` | `v0.1.1` | 声明式块级渲染注册表与自定义围栏插件（npm OIDC 发布激活） |
+| `paging-engine` | L1 | Node | `4745df4596f6424309c67d0e26ce1233d82bd98e` | `v0.2.3` | 4 个分页核心与适配器包全面启用 npm OIDC 拓扑发布 |
+| `paging-pdf` | L2 | Node | `becb4b7698c860f9a955bfa3a7c30c8035ab03dc` | `v0.2.1` | Playwright / Electron PDF 导出驱动启用 npm OIDC 发布 |
+| `markdown-document` | L2 | Node | `59d27780b6cfd65e002d1d940feea1a52afd38e4` | `v0.2.0` | 内化连续/分页双模式预览运行时与 KaTeX 0.19.1（npm OIDC 发布） |
+| `markdown-docx` | L2 | Node | `66d80c8004331e959fe9c4626cc7b34e8feb9051` | `v0.1.1` | 宿主无关 DOCX 引擎对齐 `@tidaltolabs/markdown-document@^0.2.0`（npm OIDC 发布） |
 
-## 二、公开 npm 包清单（共 30 个）
+## 二、公开 npm 包清单（共 30 个，全部已启用并验证 OIDC Trusted Publishing）
 
 | 所属仓库 | 包名 | 当前版本 |
 | --- | --- | --- |
-| `markdown-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.3` |
-| `markdown-stream` | `@tidaltolabs/markdown-stream` | `0.1.0` |
-| `markdown-block-styler` | `@tidaltolabs/markdown-block-styler` | `0.1.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-themes-engine` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-assets` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-enterprise-red-simple` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-feasibility` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-regulation` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-report` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-github` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-gov-red-letter` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-gov-red-standard` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-pixyll` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-red-briefing` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-slate` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-blind` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-business-blue` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-classic` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-typora-like` | `0.2.0` |
-| `markdown-themes` | `@tidaltolabs/markdown-theme-whitey` | `0.2.0` |
-| `paging-engine` | `@tidaltolabs/paging-engine` | `0.2.2` |
-| `paging-engine` | `@tidaltolabs/markdown-paging` | `0.2.2` |
-| `paging-engine` | `@tidaltolabs/markdown-paging-echarts` | `0.2.2` |
-| `paging-engine` | `@tidaltolabs/markdown-paging-mermaid` | `0.2.2` |
-| `paging-pdf` | `@tidaltolabs/paging-pdf` | `0.2.0` |
-| `markdown-document` | `@tidaltolabs/markdown-document` | `0.1.1` |
-| `markdown-docx` | `@tidaltolabs/markdown-docx` | `0.1.0` |
+| `markdown-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.4` |
+| `markdown-stream` | `@tidaltolabs/markdown-stream` | `0.2.0` |
+| `markdown-block-styler` | `@tidaltolabs/markdown-block-styler` | `0.1.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-themes-engine` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-assets` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-enterprise-red-simple` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-feasibility` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-regulation` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-formal-report` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-github` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-gov-red-letter` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-gov-red-standard` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-pixyll` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-red-briefing` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-slate` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-blind` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-business-blue` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-tender-classic` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-typora-like` | `0.2.1` |
+| `markdown-themes` | `@tidaltolabs/markdown-theme-whitey` | `0.2.1` |
+| `paging-engine` | `@tidaltolabs/paging-engine` | `0.2.3` |
+| `paging-engine` | `@tidaltolabs/markdown-paging` | `0.2.3` |
+| `paging-engine` | `@tidaltolabs/markdown-paging-echarts` | `0.2.3` |
+| `paging-engine` | `@tidaltolabs/markdown-paging-mermaid` | `0.2.3` |
+| `paging-pdf` | `@tidaltolabs/paging-pdf` | `0.2.1` |
+| `markdown-document` | `@tidaltolabs/markdown-document` | `0.2.0` |
+| `markdown-docx` | `@tidaltolabs/markdown-docx` | `0.1.1` |
+| `markdown-font-pack` | `@tidaltolabs/markdown-font-pack` | `0.1.0` |
 | `markdown-mermaid` | `@tidaltolabs/markdown-mermaid` | `0.1.0` |
 | `table-export` | `@tidaltolabs/table-export` | `0.1.0` |
 
@@ -68,9 +70,10 @@
 
 ## 四、跨仓依赖对齐说明
 
-由 `pnpm run matrix` 自动检出的当前跨仓依赖：
+由 `pnpm run matrix` 自动检出的当前跨仓依赖提示：
 
 | 消费包 | 目标包 | 声明版本 | 生态最新 | 状态与备注 |
 | --- | --- | --- | --- | --- |
-| `@tidaltolabs/markdown-paging-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.0` | `0.5.3` | 精确锁定 `0.5.0`；宿主可通过 `pnpm.overrides` 统一提升 |
-| `@tidaltolabs/markdown-block-styler` | `@tidaltolabs/markdown-echarts` | `^0.5.2` | `0.5.3` | `devDependencies` 兼容范围，可于下次发版对齐 |
+| `@tidaltolabs/markdown-paging-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.0` | `0.5.4` | 精确锁定 `0.5.0`；宿主可通过 `pnpm.overrides` 统一提升 |
+| `@tidaltolabs/markdown-block-styler` | `@tidaltolabs/markdown-echarts` | `^0.5.2` | `0.5.4` | `devDependencies` 兼容范围 |
+| `@tidaltolabs/markdown-font-pack` | `@tidaltolabs/markdown-docx` | `>=0.1.0` / `0.1.0` | `0.1.1` | `peerDependencies` 向下兼容 / `devDependencies` 测试依赖 |
