@@ -8,7 +8,7 @@
 
 | 子仓库 | 层级 | 运行时 | 锁定提交 | 标签 / 描述 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `markdown-echarts` | L0 | Node | `674ad43652ff094bf597ebc2f5019b97ad393098` | `v0.5.5` | 新增堆叠/饼图占比交互 Tooltip 与安全校验 API（含纯 `.md` 文档更新） |
+| `markdown-echarts` | L0 | Node | `377891e95a1cc2b6e8d5eb37867a3104fb700b52` | `v0.5.6` | 修复 richText Tooltip HTML 标签泄漏与倾斜/折行 X 轴底部图例碰撞留白 |
 | `markdown-echarts-py` | L0 | Python | `2859e8f4c31bcd74d6672abee2c76f590f7f94ba` | `v0.2.0` | Python ECharts 围栏校验、AI 图表工具与双语 i18n（OIDC PyPI `0.2.0`，含纯 `.md` 文档更新） |
 | `markdown-mermaid-py` | L0 | Python | `e516f630ca8fca60d11f9c32da5fdfb37fe5d6a9` | `v0.1.0` | Python 零依赖 Mermaid 安全校验与引号保护基线（含纯 `.md` 文档更新） |
 | `morphdoc-py` | L0 | Python | `e7f0039f1810657cf098eeee9121211e7b90f2de` | `v0.1.1` | `morphdoc-server` 异步 Python SDK（新增 `strip_loopback_assets` 环回资产剥离，含纯 `.md` 文档更新） |
@@ -27,7 +27,7 @@
 
 | 所属仓库 | 包名 | 当前版本 |
 | --- | --- | --- |
-| `markdown-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.5` |
+| `markdown-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.6` |
 | `markdown-stream` | `@tidaltolabs/markdown-stream` | `0.2.0` |
 | `markdown-block-styler` | `@tidaltolabs/markdown-block-styler` | `0.1.1` |
 | `markdown-themes` | `@tidaltolabs/markdown-themes-engine` | `0.2.1` |
@@ -74,6 +74,6 @@
 
 | 消费包 | 目标包 | 声明版本 | 生态最新 | 状态与备注 |
 | --- | --- | --- | --- | --- |
-| `@tidaltolabs/markdown-paging-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.0` | `0.5.5` | 精确锁定 `0.5.0`；宿主可通过 `pnpm.overrides` 统一提升 |
-| `@tidaltolabs/markdown-block-styler` | `@tidaltolabs/markdown-echarts` | `^0.5.2` | `0.5.5` | `devDependencies` 兼容范围 |
+| `@tidaltolabs/markdown-paging-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.0` | `0.5.6` | 精确锁定 `0.5.0`；宿主可通过 `pnpm.overrides` 统一提升 |
+| `@tidaltolabs/markdown-block-styler` | `@tidaltolabs/markdown-echarts` | `^0.5.2` | `0.5.6` | `devDependencies` 兼容范围 |
 | `@tidaltolabs/markdown-font-pack` | `@tidaltolabs/markdown-docx` | `>=0.1.0` / `0.1.0` | `0.1.1` | `peerDependencies` 向下兼容 / `devDependencies` 测试依赖 |
