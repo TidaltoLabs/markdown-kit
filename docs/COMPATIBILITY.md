@@ -1,6 +1,6 @@
 # 版本兼容矩阵
 
-最后更新：2026-12-14
+最后更新：2026-12-15
 
 本文档记录 `markdown-kit` 当前锁定的各子仓库基线提交、对应标签、公开 npm / PyPI 包清单及跨仓依赖对齐状态。
 
@@ -12,7 +12,7 @@
 | `markdown-echarts-py` | L0 | Python | `0e570d8af46f4b6307ba6e8f340cfddc9f23c8a8` | `v0.1.0` | Python ECharts 围栏校验、AI 图表工具与双语 i18n 基线 |
 | `markdown-mermaid-py` | L0 | Python | `4183c8263b5f59174a1b6263c7fc601bd50afb0c` | `v0.1.0` | Python 零依赖 Mermaid 安全校验与引号保护基线 |
 | `morphdoc-py` | L0 | Python | `588e349d83c47abfab8102b5d72779b82075d8c5` | `v0.1.1` | `morphdoc-server` 异步 Python SDK（新增 `strip_loopback_assets` 环回资产剥离） |
-| `markdown-mermaid` | L0 | Node | `8ae2439ff679a6639085d27193b9a55f659329b2` | `v0.1.0` | Mermaid 安全沙箱校验、ELK 降级 Dagre 与串行渲染队列 |
+| `markdown-mermaid` | L0 | Node | `9ad9504fa2b5126f02994c5172be99fafd323213` | `v0.1.1` | 根入口 `"sideEffects": false` + 惰性默认实例，静态导入隔离于 `/loader` 与 `/loader-elk` |
 | `table-export` | L0 | Node | `10a222d3e88f58f9104eb8910f3dab69fe24cc0d` | `v0.1.0` | 零运行时依赖通用 CSV / OOXML XLSX 表格导出库 |
 | `markdown-themes` | L0 | Node | `51f8fd704f07d5e92f235edadf372c00d4aa405a` | `v0.2.1` | 17 个主题与引擎包（含 `markdown-theme-slate`）并启用 npm OIDC 拓扑发布 |
 | `markdown-stream` | L0 | Node | `61de0562b1d77fa31997e9f5c9b6e8218bed9986` | `v0.2.0` | 新增 `parseRichStreamSegments()`、`DEFAULT_AGENT_*` 规则及 npm OIDC 发布 |
@@ -55,7 +55,7 @@
 | `markdown-document` | `@tidaltolabs/markdown-document` | `0.2.0` |
 | `markdown-docx` | `@tidaltolabs/markdown-docx` | `0.1.1` |
 | `markdown-font-pack` | `@tidaltolabs/markdown-font-pack` | `0.1.0` |
-| `markdown-mermaid` | `@tidaltolabs/markdown-mermaid` | `0.1.0` |
+| `markdown-mermaid` | `@tidaltolabs/markdown-mermaid` | `0.1.1` |
 | `table-export` | `@tidaltolabs/table-export` | `0.1.0` |
 
 > 注：以上合计 30 个公开 npm 包（`markdown-themes` 内含 1 个引擎包、1 个资产包与 15 个主题包）。
