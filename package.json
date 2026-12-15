@@ -15,6 +15,8 @@
     "check:fast": "node scripts/check.mjs --fast",
     "contract": "node scripts/contract-check.mjs",
     "matrix": "node scripts/version-matrix.mjs",
-    "matrix:strict": "node scripts/version-matrix.mjs --strict"
+    "matrix:strict": "node scripts/version-matrix.mjs --strict",
+    "matrix:lockstep": "node scripts/version-matrix.mjs --strict --lockstep",
+    "bump": "node scripts/bump-version.mjs"
   }
 }
