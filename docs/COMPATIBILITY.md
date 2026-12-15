@@ -8,26 +8,26 @@
 
 | 子仓库 | 层级 | 运行时 | 锁定提交 | 标签 / 描述 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `markdown-echarts` | L0 | Node | `73975bf081b3da7dd503bdee64c91a330fecd350` | `v0.5.4` | 接入 npm OIDC 溯源发布并补齐自动 GitHub Release（基于 `v0.5.3` 自适应布局基线） |
-| `markdown-echarts-py` | L0 | Python | `0e570d8af46f4b6307ba6e8f340cfddc9f23c8a8` | `v0.1.0` | Python ECharts 围栏校验、AI 图表工具与双语 i18n 基线 |
-| `markdown-mermaid-py` | L0 | Python | `4183c8263b5f59174a1b6263c7fc601bd50afb0c` | `v0.1.0` | Python 零依赖 Mermaid 安全校验与引号保护基线 |
-| `morphdoc-py` | L0 | Python | `588e349d83c47abfab8102b5d72779b82075d8c5` | `v0.1.1` | `morphdoc-server` 异步 Python SDK（新增 `strip_loopback_assets` 环回资产剥离） |
-| `markdown-mermaid` | L0 | Node | `9ad9504fa2b5126f02994c5172be99fafd323213` | `v0.1.1` | 根入口 `"sideEffects": false` + 惰性默认实例，静态导入隔离于 `/loader` 与 `/loader-elk` |
-| `table-export` | L0 | Node | `10a222d3e88f58f9104eb8910f3dab69fe24cc0d` | `v0.1.0` | 零运行时依赖通用 CSV / OOXML XLSX 表格导出库 |
-| `markdown-themes` | L0 | Node | `51f8fd704f07d5e92f235edadf372c00d4aa405a` | `v0.2.1` | 17 个主题与引擎包（含 `markdown-theme-slate`）并启用 npm OIDC 拓扑发布 |
-| `markdown-stream` | L0 | Node | `61de0562b1d77fa31997e9f5c9b6e8218bed9986` | `v0.2.0` | 新增 `parseRichStreamSegments()`、`DEFAULT_AGENT_*` 规则及 npm OIDC 发布 |
-| `markdown-font-pack` | L0 | Node | `84b4d1b58409bea05dc5faa15ca5016d9e525eb4` | `v0.1.0` | 宿主无关受校验字体包协议、安全加载注册表与 CLI 打包 |
-| `markdown-block-styler` | L1 | Node | `f3bdde7d6bd8def0f8ce4c16a1fb07c661bca723` | `v0.1.1` | 声明式块级渲染注册表与自定义围栏插件（npm OIDC 发布激活） |
-| `paging-engine` | L1 | Node | `4745df4596f6424309c67d0e26ce1233d82bd98e` | `v0.2.3` | 4 个分页核心与适配器包全面启用 npm OIDC 拓扑发布 |
-| `paging-pdf` | L2 | Node | `becb4b7698c860f9a955bfa3a7c30c8035ab03dc` | `v0.2.1` | Playwright / Electron PDF 导出驱动启用 npm OIDC 发布 |
-| `markdown-document` | L2 | Node | `59d27780b6cfd65e002d1d940feea1a52afd38e4` | `v0.2.0` | 内化连续/分页双模式预览运行时与 KaTeX 0.19.1（npm OIDC 发布） |
-| `markdown-docx` | L2 | Node | `66d80c8004331e959fe9c4626cc7b34e8feb9051` | `v0.1.1` | 宿主无关 DOCX 引擎对齐 `@tidaltolabs/markdown-document@^0.2.0`（npm OIDC 发布） |
+| `markdown-echarts` | L0 | Node | `674ad43652ff094bf597ebc2f5019b97ad393098` | `v0.5.5` | 新增堆叠/饼图占比交互 Tooltip 与安全校验 API（含纯 `.md` 文档更新） |
+| `markdown-echarts-py` | L0 | Python | `2859e8f4c31bcd74d6672abee2c76f590f7f94ba` | `v0.2.0` | Python ECharts 围栏校验、AI 图表工具与双语 i18n（OIDC PyPI `0.2.0`，含纯 `.md` 文档更新） |
+| `markdown-mermaid-py` | L0 | Python | `e516f630ca8fca60d11f9c32da5fdfb37fe5d6a9` | `v0.1.0` | Python 零依赖 Mermaid 安全校验与引号保护基线（含纯 `.md` 文档更新） |
+| `morphdoc-py` | L0 | Python | `e7f0039f1810657cf098eeee9121211e7b90f2de` | `v0.1.1` | `morphdoc-server` 异步 Python SDK（新增 `strip_loopback_assets` 环回资产剥离，含纯 `.md` 文档更新） |
+| `markdown-mermaid` | L0 | Node | `19fc32c795eed623b7a7bc0039755fabfe5d6f97` | `v0.1.1` | 根入口 `"sideEffects": false` + 惰性默认实例，静态导入隔离于 `/loader` 与 `/loader-elk`（含纯 `.md` 文档更新） |
+| `table-export` | L0 | Node | `0414321673dc25a270e077eb364806d0cb8ba856` | `v0.1.0` | 零运行时依赖通用 CSV / OOXML XLSX 表格导出库（含纯 `.md` 文档更新） |
+| `markdown-themes` | L0 | Node | `a8797d9c1ea1132d8d1a8eeaecd5643d711aaa16` | `v0.2.1` | 17 个主题与引擎包（含 `markdown-theme-slate`）并启用 npm OIDC 拓扑发布（含纯 `.md` 文档更新） |
+| `markdown-stream` | L0 | Node | `cce9dfc6e17efc0cdd02e0d1e174cf897127852d` | `v0.2.0` | 新增 `parseRichStreamSegments()`、`DEFAULT_AGENT_*` 规则及 npm OIDC 发布（含纯 `.md` 文档更新） |
+| `markdown-font-pack` | L0 | Node | `457855b97afa8b9a5879cdf3079efb6a88b0478e` | `v0.1.0` | 宿主无关受校验字体包协议、安全加载注册表与 CLI 打包（含纯 `.md` 文档更新） |
+| `markdown-block-styler` | L1 | Node | `af31073fbaff5d13c39c579bca893da30ab8b71e` | `v0.1.1` | 声明式块级渲染注册表与自定义围栏插件（npm OIDC 发布激活，含纯 `.md` 文档更新） |
+| `paging-engine` | L1 | Node | `bb3089abc198ae5540cd99443259d6deb9d87d1a` | `v0.2.3` | 4 个分页核心与适配器包全面启用 npm OIDC 拓扑发布（含纯 `.md` 文档更新） |
+| `paging-pdf` | L2 | Node | `901ea02b25324c9fa7eaa60fc5fe28c97f3ef3e5` | `v0.2.1` | Playwright / Electron PDF 导出驱动启用 npm OIDC 发布（含纯 `.md` 文档更新） |
+| `markdown-document` | L2 | Node | `48f39f5e14a31755704cb3448860b3b55cbcdc03f` | `v0.2.0` | 内化连续/分页双模式预览运行时与 KaTeX 0.19.1（npm OIDC 发布，含纯 `.md` 文档更新） |
+| `markdown-docx` | L2 | Node | `c3401aea4d8de0470959c8d52804ad7c1a60f010` | `v0.1.1` | 宿主无关 DOCX 引擎对齐 `@tidaltolabs/markdown-document@^0.2.0`（npm OIDC 发布，含纯 `.md` 文档更新） |
 
 ## 二、公开 npm 包清单（共 30 个，全部已启用并验证 OIDC Trusted Publishing）
 
 | 所属仓库 | 包名 | 当前版本 |
 | --- | --- | --- |
-| `markdown-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.4` |
+| `markdown-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.5` |
 | `markdown-stream` | `@tidaltolabs/markdown-stream` | `0.2.0` |
 | `markdown-block-styler` | `@tidaltolabs/markdown-block-styler` | `0.1.1` |
 | `markdown-themes` | `@tidaltolabs/markdown-themes-engine` | `0.2.1` |
@@ -64,7 +64,7 @@
 
 | 所属仓库 | PyPI 分发名 | Import 命名空间 | 当前版本 | 备注 |
 | --- | --- | --- | --- | --- |
-| `markdown-echarts-py` | `tidaltolabs-markdown-echarts` | `tidaltolabs.markdown_echarts` | `0.1.0` | 已通过 PyPI OIDC 正式发布 `v0.1.0` |
+| `markdown-echarts-py` | `tidaltolabs-markdown-echarts` | `tidaltolabs.markdown_echarts` | `0.2.0` | 已通过 PyPI OIDC 正式发布 `v0.2.0` |
 | `markdown-mermaid-py` | `tidaltolabs-markdown-mermaid` | `tidaltolabs.markdown_mermaid` | `0.1.0` | 已通过 PyPI OIDC 正式发布 `v0.1.0` |
 | `morphdoc-py` | `tidaltolabs-morphdoc` | `tidaltolabs.morphdoc` | `0.1.1` | 已通过 PyPI OIDC 正式发布 `v0.1.1` |
 
@@ -74,6 +74,6 @@
 
 | 消费包 | 目标包 | 声明版本 | 生态最新 | 状态与备注 |
 | --- | --- | --- | --- | --- |
-| `@tidaltolabs/markdown-paging-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.0` | `0.5.4` | 精确锁定 `0.5.0`；宿主可通过 `pnpm.overrides` 统一提升 |
-| `@tidaltolabs/markdown-block-styler` | `@tidaltolabs/markdown-echarts` | `^0.5.2` | `0.5.4` | `devDependencies` 兼容范围 |
+| `@tidaltolabs/markdown-paging-echarts` | `@tidaltolabs/markdown-echarts` | `0.5.0` | `0.5.5` | 精确锁定 `0.5.0`；宿主可通过 `pnpm.overrides` 统一提升 |
+| `@tidaltolabs/markdown-block-styler` | `@tidaltolabs/markdown-echarts` | `^0.5.2` | `0.5.5` | `devDependencies` 兼容范围 |
 | `@tidaltolabs/markdown-font-pack` | `@tidaltolabs/markdown-docx` | `>=0.1.0` / `0.1.0` | `0.1.1` | `peerDependencies` 向下兼容 / `devDependencies` 测试依赖 |
