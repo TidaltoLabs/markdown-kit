@@ -52,7 +52,7 @@ export const REPOS = [
     layer: "L0",
     runtime: "node",
     verifyScript: "check",
-    description: "Markdown 主题引擎、公共资产与 15 套独立主题包"
+    description: "统一 Markdown 主题包（主题引擎 + 15 套官方内置主题）与可选公共字体资产包"
   },
   {
     name: "markdown-stream",

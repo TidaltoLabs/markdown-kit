@@ -260,6 +260,32 @@ for (const repo of targetRepos) {
       }
     }
   }
+
+  // 同步更新 markdown-themes/packages/markdown-themes/themes/*/theme.json 的 version 字段
+  const embeddedThemesDir = path.join(repoDir, "packages/markdown-themes/themes");
+  if (existsSync(embeddedThemesDir)) {
+    for (const entry of readdirSync(embeddedThemesDir, { withFileTypes: true }).sort((a, b) =>
+      a.name.localeCompare(b.name)
+    )) {
+      if (!entry.isDirectory()) continue;
+      const themeJsonPath = path.join(embeddedThemesDir, entry.name, "theme.json");
+      if (!existsSync(themeJsonPath)) continue;
+      const rawTheme = readFileSync(themeJsonPath, "utf8");
+      const themeMeta = JSON.parse(rawTheme);
+      if (themeMeta.version !== npmVersion) {
+        changes.push({
+          repo: repo.name,
+          file: themeJsonPath,
+          detail: `theme.json version: ${themeMeta.version ?? "<none>"} -> ${npmVersion}`
+        });
+        if (!dryRun) {
+          themeMeta.version = npmVersion;
+          const trailingNewline = rawTheme.endsWith("\n") ? "\n" : "";
+          writeFileSync(themeJsonPath, `${JSON.stringify(themeMeta, null, 2)}${trailingNewline}`, "utf8");
+        }
+      }
+    }
+  }
 }
 
 console.log(

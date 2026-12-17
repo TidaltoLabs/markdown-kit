@@ -287,13 +287,7 @@ for (const { repo, layer, pkg } of manifests) {
       // 忽略同一工作区内部引用
       if (String(spec).startsWith("workspace:")) continue;
       const latest = publishedMap.get(depName) ?? null;
-      const targetLayer = packageLayerMap.get(depName);
-      // 显式放行低层仓库（如 L0 markdown-font-pack）对高层仓库（L2 markdown-docx）的反向 peer/dev 兼容引用
-      const isReverseCompatException =
-        (field === "peerDependencies" || field === "devDependencies") &&
-        targetLayer !== undefined &&
-        LAYER_RANK[layer] < LAYER_RANK[targetLayer];
-      const status = isReverseCompatException ? "反向兼容例外" : evaluateSpec(String(spec), latest);
+      const status = evaluateSpec(String(spec), latest);
       crossRepoDeps.push({
         consumerRepo: repo,
         consumerPkg: pkg.name,

@@ -38,6 +38,13 @@
       "yaml": "version: 1\noption:\n  title:\n    text: 'component=redis metrics (seconds=30)'\n  series:\n    - type: bar\n      data: [10, 20]\n"
     },
     {
+      "id": "valid-ai-repair-single-series",
+      "description": "合法 AI 生成容错：自动剥离围栏/全角冒号/单对象 series",
+      "expectOk": true,
+      "expectedChartType": "bar",
+      "yaml": "```echarts\nversion： 1\noption:\n  xAxis:\n    type: category\n    data: ['A', 'B']\n  yAxis:\n    type: value\n  series:\n    type: bar\n    data: [12, 24]\n```"
+    },
+    {
       "id": "reject-yaml-alias-anchor",
       "description": "拒绝 YAML 锚点与别名",
       "expectOk": false,
@@ -76,7 +83,7 @@
       "id": "reject-unknown-theme",
       "description": "拒绝未定义的围栏主题名",
       "expectOk": false,
-      "expectedCodes": ["INVALID_PROTOCOL", "UNKNOWN_THEME"],
+      "expectedCodes": ["UNKNOWN_THEME"],
       "yaml": "version: 1\ntheme: default\noption:\n  series:\n    - type: bar\n      data: [1]\n"
     },
     {

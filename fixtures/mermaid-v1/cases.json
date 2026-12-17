@@ -1,0 +1,121 @@
+{
+  "protocol": "mermaid-v1",
+  "description": "TidaltoLabs 前端 (@tidaltolabs/markdown-mermaid) 与 Python (tidaltolabs-markdown-mermaid) 跨语言共享黄金契约测试用例",
+  "cases": [
+    {
+      "id": "valid-flowchart-chinese-quotes",
+      "description": "合法流程图：自动为中文、斜杠、冒号节点与管道边加双引号并剥离围栏",
+      "expectOk": true,
+      "expectedDiagramType": "flowchart",
+      "expectedContains": ["sg_1[\"核心阶段（一）\"]", "A[\"请求/解析\"]", "|\"条件(通过)\"|", "B([\"完成: OK\"])"],
+      "code": "```mermaid\nflowchart TD\n  subgraph 核心阶段（一）\n    A[请求/解析] -->|条件(通过)| B([完成: OK])\n  end\n```"
+    },
+    {
+      "id": "valid-mindmap-root",
+      "description": "合法思维导图与特殊符号引号保护",
+      "expectOk": true,
+      "expectedDiagramType": "mindmap",
+      "expectedContains": ["\"子节点: 指标(A)\""],
+      "code": "mindmap\n  root((总览))\n    子节点: 指标(A)"
+    },
+    {
+      "id": "valid-sequence-diagram",
+      "description": "合法时序图",
+      "expectOk": true,
+      "expectedDiagramType": "sequenceDiagram",
+      "code": "sequenceDiagram\n  Alice->>Bob: Hello"
+    },
+    {
+      "id": "valid-state-diagram",
+      "description": "合法状态图",
+      "expectOk": true,
+      "expectedDiagramType": "stateDiagram-v2",
+      "code": "stateDiagram-v2\n  [*] --> Running"
+    },
+    {
+      "id": "valid-er-diagram",
+      "description": "合法 ER 图",
+      "expectOk": true,
+      "expectedDiagramType": "erDiagram",
+      "code": "erDiagram\n  USER ||--o{ ORDER : places"
+    },
+    {
+      "id": "valid-class-diagram",
+      "description": "合法类图",
+      "expectOk": true,
+      "expectedDiagramType": "classDiagram",
+      "code": "classDiagram\n  class OrderService"
+    },
+    {
+      "id": "valid-gantt-timeline",
+      "description": "合法甘特图",
+      "expectOk": true,
+      "expectedDiagramType": "gantt",
+      "code": "gantt\n  title 发布排期"
+    },
+    {
+      "id": "valid-timeline",
+      "description": "合法时间线图",
+      "expectOk": true,
+      "expectedDiagramType": "timeline",
+      "code": "timeline\n  title 里程碑\n  2026 : v0.7.0"
+    },
+    {
+      "id": "reject-empty",
+      "description": "拒绝空白源码",
+      "expectOk": false,
+      "expectedCodes": ["DIAGRAM_SCHEMA_INVALID"],
+      "code": "   \n  "
+    },
+    {
+      "id": "reject-init-directive",
+      "description": "拒绝 %%{init}%% 提权指令",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_DIAGRAM"],
+      "code": "%%{init: {\"securityLevel\": \"loose\"}}%%\nflowchart TD\n  A-->B"
+    },
+    {
+      "id": "reject-script-xss",
+      "description": "拒绝 HTML script 注入",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_DIAGRAM"],
+      "code": "flowchart TD\n  A[<script>alert(1)</script>]-->B"
+    },
+    {
+      "id": "reject-unsafe-click-href",
+      "description": "拒绝危险 click callback/href 外链跳转",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_DIAGRAM"],
+      "code": "flowchart TD\n  A-->B\n  click A href \"https://evil.example\""
+    },
+    {
+      "id": "reject-javascript-uri",
+      "description": "拒绝 javascript: 伪协议",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_DIAGRAM"],
+      "code": "flowchart TD\n  A[javascript:alert(1)]-->B"
+    },
+    {
+      "id": "reject-unpaired-subgraph",
+      "description": "拒绝未成对闭合的 subgraph",
+      "expectOk": false,
+      "expectedCodes": ["DIAGRAM_SYNTAX_INVALID"],
+      "code": "flowchart TD\n  subgraph G1\n    A-->B"
+    },
+    {
+      "id": "reject-too-few-lines",
+      "description": "拒绝仅有图型声明头无内容语句",
+      "expectOk": false,
+      "expectedCodes": ["DIAGRAM_SYNTAX_INVALID"],
+      "code": "flowchart TD\n  %% 只有注释"
+    },
+    {
+      "id": "reject-type-mismatch",
+      "description": "拒绝声明图型与实际图型不匹配",
+      "expectOk": false,
+      "diagramType": "flowchart",
+      "expectedCodes": ["DIAGRAM_SCHEMA_INVALID"],
+      "code": "sequenceDiagram\n  A->>B: ok"
+    }
+  ]
+}
