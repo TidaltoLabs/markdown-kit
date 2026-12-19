@@ -1,0 +1,50 @@
+# 更新日志（CHANGELOG）
+
+本文件记录 `TidaltoLabs/markdown-kit` 总仓的重要演进节点，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本规范。
+
+> 说明：总仓采用「只聚合、不合并」治理范式，各子仓库独立的完整变更记录见对应 `repos/*/CHANGELOG.md`；官方无头服务 `TidaltoLabs/morphdoc-server` 与本总仓主次版本保持同步对齐。
+
+## [0.8.1] - 2026-12-19
+
+### 变更与修复（全 14 仓 / 15 公开包锁步封板）
+- **`markdown-document/node`**：
+  - `createSafeImageResolver` 兼容旧 3 参 `AbortSignal`，新增按次 `{ signal, localRoot, allowUnrestrictedLocalFiles, localLoader }`，修复 `remoteCache` 传 `signal` 穿透并发中止问题，并支持 `allowProxyBenchmarkRange`；
+  - `DocumentThemeRegistry` 支持自定义 `bundledRoot`、多目录 `fontPackRoots`（兼容 `fontPackRoot`）、`fontPackAppVersion`、`preferredPackIds`、`defaultAssetUrl`/`defaultFontPackUrl` 与 `cacheTtlMs`（带 `fingerprint` 与 `epoch` 防 TOCTOU），`allowedAssetExtensions` 真实路径二次校验；补齐 `readFontPackAsset(web|docx)`、`getFontPackStatus` 与串行防 OOM 的 `readThemeFontAssets`。
+- **`markdown-themes`**：`loadBuiltinThemes` 新增可选 `bundledRoot`（跳过 `_` 前缀与无 `theme.json` 子目录），全仓 100% 覆盖率。
+- **`markdown-docx`**：`DocxFontSource.license` 放宽为可选 `string | undefined`，与 `ResolvedThemeFontAsset` 无缝对齐。
+- **`markdown-echarts-py`**：`is_all_zero_option` 支持 `sourceHeader`、`dimensions`、严格递增混合年份表头与 `has_data_container`；兼容单对象 `series` 指纹（`main` 随后补齐 `graph` `nodes` 别名键卫生修复）。
+- **`morphdoc-py`**：依赖收紧为 `httpx>=0.27,<1.0` 主版本上界。
+- **元数据与文档卫生（方案 A，不重发子仓版本）**：3 个 Python 包移除已弃用的 PEP 639 License classifier；全面清理总仓与 14 子仓活跃文档中的旧包名（`markdown-themes-engine`、`markdown-theme-*`、`markdown-paging*`），并补齐总仓 `CHANGELOG.md`、`ROADMAP.md` 与 `v0.8.1` 附注标签。
+
+## [0.8.0] - 2026-12-18
+
+### 生态内收与架构收口
+- **`markdown-echarts`**：`./browser` 零顶层副作用，内部自动 `ensureSeriesRegistered`，新增 `./studio` 与 `./register-all` 子路径及按需官方主题分片。
+- **`markdown-mermaid`**：新增 `./studio` 子路径，规范化 `MermaidDiagramType` 标准键名。
+- **`markdown-document`**：新增 `./front-matter` 与 `./source` 子路径，统一内收 Front Matter、围栏扫描、滚动同步与 Studio 回写纯函数。
+- **`markdown-font-pack`**：独立导出 `./inspector` SFNT 检查器子路径。
+- **`morphdoc-server`**：同步升版 `v0.8.0` 并对齐 `markdown-kit@0.8.0`（随后同步跟进 `v0.8.1`）。
+
+## [0.7.0 ~ 0.7.4] - 2026-12-17 ~ 2026-12-18
+
+### 包收敛与安全加固
+- **主题与分页单包收敛（`v0.7.0`）**：
+  - 将原 `markdown-themes-engine` 与 15 套独立 `@tidaltolabs/markdown-theme-*` 包合并为单包 `@tidaltolabs/markdown-themes`（保留 `@tidaltolabs/markdown-theme-assets`），新增零 `zod` `./styles` 与 `./browser`；
+  - 将原 4 个 `paging-engine` / `markdown-paging*` 包及 PDF 驱动收敛为单包 `@tidaltolabs/paging-engine`（`.` / `./content-blocks` / `./markdown` / `./echarts` / `./mermaid` / `./pdf`），`paging-pdf` 转为薄兼容桥接包。
+- **`v0.7.1 ~ v0.7.4` 连续打磨**：
+  - `markdown-themes` 统一 `#write`/`[data-theme]` 作用域消除污染、Preflight 单例化置顶；
+  - `markdown-stream` 修复 `parseInlineTokens` 协议白名单 XSS 与括号平衡、单趟缓存 `./chat` 解析、`computeNoWrapColumns` 窄表保护；
+  - `table-export` 支持 `stripMarkdown` 与空表保护；
+  - `markdown-block-styler` 补齐 `.md-bs-callout` 选择器优先级 `(0,2,1)`；
+  - `morphdoc-py` 下沉预设构造与 `build_render_payload()`、`markdown-echarts-py` 内收 `TableChartPolicy`。
+
+## [0.6.0] - 2026-12
+
+### 全仓锁步治理建立
+- 确立全 14 仓 / 15 公开包（12 npm + 3 PyPI）严格锁步统一版本号纪律，按 `L0 -> L1 -> L2` 拓扑同步升版与发版，并引入 `pnpm run matrix:lockstep` 与 `pnpm run bump`。
+- 收编 `markdown-mermaid`、`table-export`、`morphdoc-py`、`markdown-font-pack`、`markdown-document`、`markdown-docx` 等核心仓库形成完整文档引擎生态。
+
+## [0.1.0 ~ 0.5.x] - 2026-12
+
+### 初始拆分与奠基
+- 从宿主工程拆出 `markdown-echarts`（含跨语言同源 `markdown-echarts-py`）、`markdown-mermaid-py`、`markdown-themes`、`markdown-stream`、`markdown-block-styler`、`paging-engine` 与 `paging-pdf`，建立 ECharts v1 / Mermaid v1 黄金契约测试体系。

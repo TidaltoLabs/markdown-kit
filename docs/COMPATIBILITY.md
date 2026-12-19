@@ -8,20 +8,20 @@
 
 | 子仓库 | 层级 | 运行时 | 版本 | 说明 |
 | --- | --- | --- | --- | --- |
-| `markdown-echarts` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1` |
-| `markdown-echarts-py` | L0 | Python | `0.8.1` | `is_all_zero_option` 支持 `sourceHeader`、`dimensions`、严格递增混合年份表头与 `has_data_container`；兼容单对象 `series` 指纹 |
-| `markdown-mermaid-py` | L0 | Python | `0.8.1` | 锁步对齐 `v0.8.1` |
-| `morphdoc-py` | L0 | Python | `0.8.1` | 收紧 `httpx>=0.27,<1.0` 主版本上界；锁步对齐 `v0.8.1` |
-| `markdown-mermaid` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1` |
-| `table-export` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1` |
-| `markdown-themes` | L0 | Node | `0.8.1` | `loadBuiltinThemes` 新增可选 `bundledRoot`（跳过 `_` 前缀与自定义目录无 `theme.json` 子目录），全仓 100% 覆盖率 |
-| `markdown-stream` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1` |
-| `markdown-font-pack` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1` |
-| `markdown-block-styler` | L1 | Node | `0.8.1` | 对齐 L0 `0.8.1` |
-| `paging-engine` | L1 | Node | `0.8.1` | 对齐 L0 `0.8.1` |
-| `paging-pdf` | L2 | Node | `0.8.1` | 对齐 L1 `0.8.1` |
-| `markdown-document` | L2 | Node | `0.8.1` | `createSafeImageResolver` 支持按次 `localRoot`/`allowUnrestrictedLocalFiles`/`localLoader`、修复 `remoteCache` 传 `signal` 穿透、`allowProxyBenchmarkRange`；`DocumentThemeRegistry` 支持 `bundledRoot`、多 `fontPackRoots`、TTL `epoch` 保护、`allowedAssetExtensions` 真实路径二次校验、`readFontPackAsset`/`getFontPackStatus`/`readThemeFontAssets` |
-| `markdown-docx` | L2 | Node | `0.8.1` | `DocxFontSource.license` 放宽为可选 `string \| undefined` 与 `ResolvedThemeFontAsset` 对齐；对齐 L0/L1/L2 `0.8.1` |
+| `markdown-echarts` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1`（tag `5bd4e17`，文档校准 `6493758`） |
+| `markdown-echarts-py` | L0 | Python | `0.8.1` | `is_all_zero_option` 支持 `sourceHeader`、`dimensions`、严格递增混合年份表头与 `has_data_container`；兼容单对象 `series` 指纹（tag `2467b4f`，`main` 补齐 `graph` `nodes` 别名与元数据/文档校准 `6420f41`） |
+| `markdown-mermaid-py` | L0 | Python | `0.8.1` | 锁步对齐 `v0.8.1`（tag `da7e12c`，文档/元数据校准 `99f4668`） |
+| `morphdoc-py` | L0 | Python | `0.8.1` | 收紧 `httpx>=0.27,<1.0` 主版本上界；锁步对齐 `v0.8.1`（tag `44a09ec`，文档/元数据校准 `dd6102b`） |
+| `markdown-mermaid` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1`（tag `cdfe21a`，文档校准 `6e6b2b1`） |
+| `table-export` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1`（tag `f20a5a8`，文档校准 `74d331d`） |
+| `markdown-themes` | L0 | Node | `0.8.1` | `loadBuiltinThemes` 新增可选 `bundledRoot`（跳过 `_` 前缀与自定义目录无 `theme.json` 子目录），全仓 100% 覆盖率（tag `3b0d733`，文档校准 `018a932`） |
+| `markdown-stream` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1`（tag `8272044`，文档校准 `af02a94`） |
+| `markdown-font-pack` | L0 | Node | `0.8.1` | 锁步对齐 `v0.8.1`（tag `07baeca`，文档校准 `4b82ec7`） |
+| `markdown-block-styler` | L1 | Node | `0.8.1` | 对齐 L0 `0.8.1`（tag `eaffc0d`，文档校准 `9c60656`） |
+| `paging-engine` | L1 | Node | `0.8.1` | 对齐 L0 `0.8.1`（tag `4e678d1`，文档校准 `b7beb8b`） |
+| `paging-pdf` | L2 | Node | `0.8.1` | 对齐 L1 `0.8.1`（tag `76888f1`，文档校准 `ac08c18`） |
+| `markdown-document` | L2 | Node | `0.8.1` | `createSafeImageResolver` 支持按次 `localRoot`/`allowUnrestrictedLocalFiles`/`localLoader`、修复 `remoteCache` 传 `signal` 穿透、`allowProxyBenchmarkRange`；`DocumentThemeRegistry` 支持 `bundledRoot`、多 `fontPackRoots`、TTL `epoch` 保护、`allowedAssetExtensions` 真实路径二次校验、`readFontPackAsset`/`getFontPackStatus`/`readThemeFontAssets`（tag `29a257a`，文档校准 `273d337`） |
+| `markdown-docx` | L2 | Node | `0.8.1` | `DocxFontSource.license` 放宽为可选 `string \| undefined` 与 `ResolvedThemeFontAsset` 对齐；对齐 L0/L1/L2 `0.8.1`（tag `74b29da`，文档校准 `a34c49c`） |
 
 ## 二、公开 npm 包清单（共 12 个）
 
