@@ -4,6 +4,15 @@
 
 > 说明：总仓采用「只聚合、不合并」治理范式，各子仓库独立的完整变更记录见对应 `repos/*/CHANGELOG.md`；官方无头服务 `TidaltoLabs/morphdoc-server` 与本总仓主次版本保持同步对齐。
 
+## [0.8.2] - 2026-12-19
+
+### 修复（全 14 仓 / 15 公开包锁步发布）
+- **`markdown-mermaid` & `markdown-mermaid-py`（P0/P1）**：新增并导出 `splitMermaidFrontmatter` / `hasUnsafeFrontmatterConfig`（Python 端同步 `_split_mermaid_frontmatter` / `_has_unsafe_frontmatter_config`），修复 `detectHeaderDiagramType`、`normalizeMermaidCode`、`detectMermaidDiagramType`、`validateMermaidSource`、`detectMermaidFlowchartDirection` 与 `rewriteFlowchartDirection`：合法闭合的官方 YAML frontmatter（`--- ... ---`）原样保留透传，仅对正文行执行图型识别、行数/子图配对、引号保护与方向改写；拒绝孤立未闭合 `---`、双段连续 frontmatter 及仅含 frontmatter 无正文；拦截 block 与 flow mapping 语法的 `securityLevel` 覆写。
+- **`markdown-document`（P1）**：`browser/mermaid-adapter.ts` `resolveMermaidLayout` 与 `source/markdown-fences.ts` `detectMermaidSubtypeLabel` 同步跳过合法闭合 YAML frontmatter，避免带 `layout: elk` 的流程图误降级为 `dagre` 或摘要误标。
+- **`markdown-echarts`（P2）**：新增零 `zod` 依赖的 `src/theme/core-metadata.ts`，抽离 `listCoreThemes` / `describeCoreEChartsThemes`，使 `./studio` 可达运行时依赖图彻底零 `zod`（逐文件 100% 覆盖率）。
+- **跨语言黄金契约**：`fixtures/mermaid-v1/cases.json` 增补 7 条 frontmatter 契约用例（现 ECharts v1 **19/19** + Mermaid v1 **23/23** 双端全一致）。
+- **`markdown-themes`**：15 套内置 `theme.json` 版本同步升至 `0.8.2`。
+
 ## [0.8.1] - 2026-12-19
 
 ### 变更与修复（全 14 仓 / 15 公开包锁步封板）

@@ -116,6 +116,57 @@
       "diagramType": "flowchart",
       "expectedCodes": ["DIAGRAM_SCHEMA_INVALID"],
       "code": "sequenceDiagram\n  A->>B: ok"
+    },
+    {
+      "id": "valid-frontmatter-flowchart-elk",
+      "description": "合法 YAML frontmatter 流程图：保留 config 并仅保护正文中文节点",
+      "expectOk": true,
+      "expectedDiagramType": "flowchart",
+      "expectedContains": ["config:\n  layout: elk", "---\nflowchart LR", "A[\"输入\"] --> B[\"输出\"]"],
+      "code": "---\nconfig:\n  layout: elk\n---\nflowchart LR\n  A[输入] --> B[输出]"
+    },
+    {
+      "id": "valid-frontmatter-sequence-neutral",
+      "description": "合法 YAML frontmatter 时序图：原样保留 theme 配置",
+      "expectOk": true,
+      "expectedDiagramType": "sequenceDiagram",
+      "expectedContains": ["config:\n  theme: neutral", "sequenceDiagram"],
+      "code": "---\nconfig:\n  theme: neutral\n---\nsequenceDiagram\n  U->>S: 请求\n  S-->>U: 返回"
+    },
+    {
+      "id": "reject-unclosed-frontmatter",
+      "description": "拒绝未闭合的孤立 frontmatter 分隔符",
+      "expectOk": false,
+      "expectedCodes": ["DIAGRAM_SYNTAX_INVALID"],
+      "code": "---\nconfig:\n  layout: elk\nflowchart LR\n  A --> B"
+    },
+    {
+      "id": "reject-frontmatter-security-level",
+      "description": "拒绝在 YAML frontmatter 中覆写 securityLevel",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_DIAGRAM"],
+      "code": "---\nconfig:\n  securityLevel: loose\n---\nflowchart LR\n  A --> B"
+    },
+    {
+      "id": "reject-frontmatter-flow-security-level",
+      "description": "拒绝 YAML flow mapping 语法覆写 securityLevel",
+      "expectOk": false,
+      "expectedCodes": ["UNSAFE_DIAGRAM"],
+      "code": "---\nconfig: { securityLevel: \"loose\" }\n---\nflowchart LR\n  A --> B"
+    },
+    {
+      "id": "reject-double-frontmatter",
+      "description": "拒绝双段连续 YAML frontmatter 绕过校验",
+      "expectOk": false,
+      "expectedCodes": ["DIAGRAM_SYNTAX_INVALID"],
+      "code": "---\nconfig:\n  theme: neutral\n---\n---\nconfig:\n  securityLevel: loose\n---\nflowchart LR\n  A --> B"
+    },
+    {
+      "id": "reject-frontmatter-only",
+      "description": "拒绝仅包含 YAML frontmatter 无图型正文",
+      "expectOk": false,
+      "expectedCodes": ["DIAGRAM_SYNTAX_INVALID"],
+      "code": "---\nconfig:\n  theme: neutral\n---"
     }
   ]
 }

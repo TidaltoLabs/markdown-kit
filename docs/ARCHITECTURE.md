@@ -11,7 +11,7 @@
 | **L1 · 编排与扩展** | 整合 L0 能力或提供文档块注册与分页编排 | `markdown-block-styler`、`paging-engine` | `paging-engine` 消费 `markdown-echarts` 与 `markdown-mermaid`；`markdown-block-styler` 仅在开发测试夹具引用 `markdown-echarts` |
 | **L2 · 导出驱动与文档核心** | 基于分页与排版核心输出最终交付文档 | `paging-pdf`、`markdown-document`、`markdown-docx` | `paging-pdf` 为 `@tidaltolabs/paging-engine/pdf` 薄兼容桥接；`markdown-document` 整合 L0/L1 基础包；`markdown-docx` 消费 `markdown-document` 与可选 `paging-engine` peer |
 
-> **全生态锁步发布策略（自 `v0.6.0` 起）**：全 14 仓对齐统一版本号，每次版本发布（当前封板基线 **`0.8.1`**）按 `L0 -> L1 -> L2` 拓扑同步升版并推送 Tag；官方无头服务 `TidaltoLabs/morphdoc-server` 同步锁定同一主次版本基线（`v0.8.1`）。
+> **全生态锁步发布策略（自 `v0.6.0` 起）**：全 14 仓对齐统一版本号，每次版本发布（当前封板基线 **`0.8.2`**）按 `L0 -> L1 -> L2` 拓扑同步升版并推送 Tag；官方无头服务 `TidaltoLabs/morphdoc-server` 同步锁定同一主次版本基线（`v0.8.2`）。
 
 ## 二、模块职责与跨语言同源契约
 
