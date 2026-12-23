@@ -4,7 +4,7 @@ TidaltoLabs Markdown 与文档引擎生态协同总仓。用于统一聚合、�
 
 > 本仓库仅作为多仓聚合与协同入口（`private: true`），不合并各子仓库 Git 历史，也不直接发布包。各组件仓库继续保持独立 CI、版本标签与 npm / PyPI 发包节奏。
 
-## 收编子仓库一览（共 14 个）与详尽文档索引
+## 收编子仓库一览（共 15 个）与详尽文档索引
 
 | 仓库 | 层级 | 运行时 | 路径 | 职责与发布包 | 详尽文档导航 |
 | --- | --- | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ TidaltoLabs Markdown 与文档引擎生态协同总仓。用于统一聚合、�
 | [markdown-mermaid-py](https://github.com/TidaltoLabs/markdown-mermaid-py) | L0 | Python | `repos/markdown-mermaid-py` | 面向 AI 与 Markdown 的 Mermaid 安全校验与引号保护工具包（支持 YAML frontmatter，`tidaltolabs-markdown-mermaid==0.8.2`） | [README](repos/markdown-mermaid-py/README.md) · [API 参考](repos/markdown-mermaid-py/docs/api-reference.md) · [跨仓对接](repos/markdown-mermaid-py/docs/integration.md) |
 | [morphdoc-py](https://github.com/TidaltoLabs/morphdoc-py) | L0 | Python | `repos/morphdoc-py` | `morphdoc-server` 异步 Python SDK（含 `wait_for_job`、主题锁定、深合并与回环资产清洗，`tidaltolabs-morphdoc==0.8.2`） | [README](repos/morphdoc-py/README.md) · [指南](repos/morphdoc-py/docs/guide.md) · [API 参考](repos/morphdoc-py/docs/api-reference.md) · [跨仓对接](repos/morphdoc-py/docs/integration.md) |
 | [markdown-mermaid](https://github.com/TidaltoLabs/markdown-mermaid) | L0 | Node | `repos/markdown-mermaid` | Mermaid 安全清洗规范化（支持 YAML frontmatter）、按需 ELK 懒加载、`./studio` 与 Vite 静态打包 Loader（`@tidaltolabs/markdown-mermaid@0.8.2`） | [README](repos/markdown-mermaid/README.md) · [API 参考](repos/markdown-mermaid/docs/api-reference.md) · [Vite/跨仓对接](repos/markdown-mermaid/docs/integration.md) |
+| [markdown-html](https://github.com/TidaltoLabs/markdown-html) | L0 | Node | `repos/markdown-html` | 安全同构 Markdown 内嵌 HTML 解析、围栏保护、双向混合嵌套与 Scoped CSS 编译库（`@tidaltolabs/markdown-html@0.8.2`） | [README](repos/markdown-html/README.md) · [CHANGELOG](repos/markdown-html/CHANGELOG.md) |
 | [table-export](https://github.com/TidaltoLabs/table-export) | L0 | Node | `repos/table-export` | 零运行时依赖通用 CSV/XLSX 表格导出库，含 `exportTableSegment` 与 `stripMarkdown`（`@tidaltolabs/table-export@0.8.2`） | [README](repos/table-export/README.md) · [API 参考](repos/table-export/docs/api-reference.md) · [跨仓对接](repos/table-export/docs/integration.md) |
 | [markdown-themes](https://github.com/TidaltoLabs/markdown-themes) | L0 | Node | `repos/markdown-themes` | 统一 Markdown 主题单包（零 `zod` `./styles` + 本地主题 `./node` + 15 套内置主题）与公共 Fandol 字体资产包（2 包 `0.8.2`） | [README](repos/markdown-themes/README.md) · [主题清单](repos/markdown-themes/docs/THEMES.md) · [指南](repos/markdown-themes/docs/guide.md) · [API 参考](repos/markdown-themes/docs/api-reference.md) · [对接](repos/markdown-themes/docs/integration.md) |
 | [markdown-stream](https://github.com/TidaltoLabs/markdown-stream) | L0 | Node | `repos/markdown-stream` | 框架无关的流式增量分块、闭合表格派生 LRU 缓存、`./chat` 助手与自定义围栏引擎（`@tidaltolabs/markdown-stream@0.8.2`） | [README](repos/markdown-stream/README.md) · [指南](repos/markdown-stream/docs/guide.md) · [API 参考](repos/markdown-stream/docs/api-reference.md) · [跨仓对接](repos/markdown-stream/docs/integration.md) |
@@ -35,6 +36,7 @@ flowchart TB
         Themes["markdown-themes · 统一主题单包与字体资产"]
         Stream["markdown-stream · 流式增量引擎"]
         FontPack["markdown-font-pack · 受校验字体包协议与检查器"]
+        Html["markdown-html · 安全 HTML 解析与 Scoped CSS"]
         TableExport["table-export · 零依赖 CSV/XLSX 导出"]
         MorphdocPy["morphdoc-py · morphdoc-server 异步 Python SDK"]
     end
@@ -79,6 +81,7 @@ flowchart TB
     Pdf --> Server
     Themes --> Server
     FontPack --> MorphDoc
+    Html --> MorphDoc
     FontPack --> Server
     FontPack --> Docx
     EChartsPy --> PyHost
@@ -106,7 +109,7 @@ pnpm run sync
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm run status` | 查看全部 14 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
+| `pnpm run status` | 查看全部 15 个子仓分支、标签、提交指针、脏状态及与 `origin/main` 差异 |
 | `pnpm run sync` | 将子仓恢复对齐到总仓锁定的基准提交 |
 | `pnpm run sync:remote` | 存在干净工作区检查的前提下，批量从远端 `main` 拉取子仓最新提交 |
 | `pnpm run check` | 按 `L0 -> L1 -> L2` 拓扑顺序运行各子仓完整门禁（Node 走 `pnpm`，Python 走 `uv`） |
@@ -114,8 +117,8 @@ pnpm run sync
 | `pnpm run contract` | 执行 ECharts v1 与 Mermaid v1 跨语言黄金契约校验（比对前端与 Python 双端解析与拦截一致性） |
 | `pnpm run matrix` | 扫描全生态公开 npm 包与 PyPI 包并检测跨仓依赖漂移 |
 | `pnpm run matrix:strict` | 与 `matrix` 相同，存在跨仓版本漂移时返回非零退出码 |
-| `pnpm run matrix:lockstep` | 执行全生态严格锁步检查（要求 15 个公开包统一版本号且无跨仓漂移） |
-| `pnpm run bump` | 批量为全部 14 个子仓统一升版并按拓扑对齐跨仓依赖（如 `--version 0.8.2`） |
+| `pnpm run matrix:lockstep` | 执行全生态严格锁步检查（要求 16 个公开包统一版本号且无跨仓漂移） |
+| `pnpm run bump` | 批量为全部 15 个子仓统一升版并按拓扑对齐跨仓依赖（如 `--version 0.8.2`） |
 
 常用分仓与分运行时筛选示例：
 

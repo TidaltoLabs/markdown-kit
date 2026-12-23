@@ -87,6 +87,14 @@ export const REPOS = [
     description: "面向 AI 与 Markdown 工作台的 Mermaid 安全沙箱校验、ELK 降级 Dagre 与串行渲染队列"
   },
   {
+    name: "markdown-html",
+    path: "repos/markdown-html",
+    layer: "L0",
+    runtime: "node",
+    verifyScript: "verify",
+    description: "安全同构 Markdown 内嵌 HTML 解析、围栏保护、双向混合嵌套与 Scoped CSS 编译库"
+  },
+  {
     name: "table-export",
     path: "repos/table-export",
     layer: "L0",

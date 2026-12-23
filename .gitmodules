@@ -56,3 +56,7 @@
 	branch = main
 [submodule "repos.table-export"]
 	branch = main
+[submodule "repos/markdown-html"]
+	path = repos/markdown-html
+	url = https://github.com/TidaltoLabs/markdown-html.git
+	branch = main
