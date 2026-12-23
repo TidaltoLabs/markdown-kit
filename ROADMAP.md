@@ -2,12 +2,12 @@
 title: TidaltoLabs markdown-kit 演进路线图
 type: roadmap
 status: active
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # TidaltoLabs markdown-kit 演进路线图
 
-本文件记录 `TidaltoLabs/markdown-kit` 全生态（14 个子仓 / 15 个公开包）的版本演进历程与锁步治理状态。
+本文件记录 `TidaltoLabs/markdown-kit` 全生态（15 个子仓 / 16 个公开包）的版本演进历程与锁步治理状态。
 
 ## 一、版本线与里程碑总表
 
@@ -19,7 +19,8 @@ updated: 2026-12-19
 | **`v0.8.0`** | **跨端能力内收与零顶层副作用**：`markdown-echarts` `./browser` 零顶层副作用并新增 `./studio` / `./register-all`；`markdown-mermaid` 新增 `./studio`；`markdown-document` 新增 `./front-matter` / `./source`；`markdown-font-pack` 导出 `./inspector`；`morphdoc-server` 同步升版 `0.8.0` | 15 包锁步 `0.8.0` + `morphdoc-server@0.8.0` | ✅ 已发布 |
 | **`v0.8.1`** | **桌面端/服务端无头接入闭环**：`markdown-document/node` 按次图片解析上下文与 `DocumentThemeRegistry` 全套字体/TTL 防 TOCTOU、`markdown-themes/node` 自定义 `bundledRoot`、`markdown-docx` `license` 可选、`markdown-echarts-py` 混合年份表头判定、`morphdoc-py` `httpx>=0.27,<1.0` | 15 包锁步 `0.8.1` + `morphdoc-server@0.8.1` | ✅ 已发布 |
 | **`v0.8.2`** | **Mermaid YAML frontmatter 全链路修复与 `/studio` 零 `zod`**：`markdown-mermaid`、`markdown-mermaid-py`、`markdown-document` 统一支持闭合 YAML frontmatter（保留透传、拦截 block/flow `securityLevel`、拒绝孤立 `---` 与双 frontmatter）；`markdown-echarts` 抽离零 `zod` `core-metadata.ts`；Mermaid v1 黄金契约扩充至 23/23 | 15 包锁步 `0.8.2` + `morphdoc-server@0.8.2`（npm + 双架构 GHCR） | ✅ 已发布 |
-| **`v0.9.x` / `v1.0.0`** | 后续按宿主实测反馈持续做小补丁打磨，稳定后评估切入 `1.0.0` 正式长期稳定线 | 规划中 | ⏳ 规划中 |
+| **`v0.9.0`** | **安全 HTML 双向混合解析与 DOCX 分级混合路由**：收编第 15 个 L0 子仓 `markdown-html` 并新增 `./docx` 路由准备与缩进 HTML 图片提取修复；`markdown-document` 默认 `rawHtml: "safe"` 并发分桶隔离与 5 道深度门禁；`markdown-docx` 实现方案 C（`htmlMode` 三模式、随机化防伪造快照围栏、Class A/B/C 分级路由与 5 道真实 Pandoc 3.9.0.2 OOXML 门禁）；`markdown-echarts-py` 适配 `types-PyYAML` 返回类型注解 | 16 包（13 npm + 3 PyPI）锁步 `0.9.0` | ✅ 已发布 |
+| **`v0.10.x` / `v1.0.0`** | 后续推进 `morphdoc-server` `v0.9.0`（暴露 `htmlMode`）与 `MorphDoc` 纯 npm 切换，按宿主实测反馈持续打磨并评估 `1.0.0` 稳定线 | 规划中 | ⏳ 规划中 |
 
 ## 二、关联文档与协作规范
 

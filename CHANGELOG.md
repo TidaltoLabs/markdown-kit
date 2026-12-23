@@ -4,6 +4,16 @@
 
 > 说明：总仓采用「只聚合、不合并」治理范式，各子仓库独立的完整变更记录见对应 `repos/*/CHANGELOG.md`；官方无头服务 `TidaltoLabs/morphdoc-server` 与本总仓主次版本保持同步对齐。
 
+## [0.9.0] - 2026-12-23
+
+### 新增与变更（全 15 仓 / 16 公开包锁步发布）
+- **`markdown-html`**：新增 `./docx` 子路径（`DocxHtmlMode`、`DOCX_HTML_SNAPSHOT_FENCE_LANG` 与 `prepareMarkdownForDocxHtml`），支持按请求随机化 `snapshotFenceLang` 防止用户伪造快照围栏；修复 `extractHtmlImageSourcesFromMarkdown` 对 4 空格/Tab 缩进 HTML `<table>`/`<picture>`/`<details>` 内嵌图片的漏提取缺陷；徽章图片补充 `max-height: 36px` 约束。
+- **`markdown-document`**：深度接入 `@tidaltolabs/markdown-html@0.9.0`，`renderMarkdown` 默认切换为 `rawHtml: "safe"` 并支持 `htmlPolicy`、`detailsMode` 与可选 `htmlDiagnostics`；`MarkdownIt` 实例缓存按 `rawHtml` 分桶隔离，内联 HTML 使用独立 `inlineEnv` 防止重复触发脚注；导出 `DOCUMENT_HTML_SANITIZE_EXTENSION` 与同步 `SHARED_HTML_BASE_CSS`；`extractFirstHeading` / `extractMarkdownImageSources` 接管 HTML 清洗与缩进图片提取；新增 `tests/html-integration.test.ts` 与 `tests/deep-html-gate.test.ts`（含 15+ XSS/CSS 混淆红队、SSRF 与 40 路并发隔离门禁）。
+- **`markdown-docx`**：实现方案 C 分级混合 HTML→DOCX 路由，在 `docxExportRequestSchema` 与 `PandocDocxConverter` 暴露 `htmlMode`（`"auto" | "snapshot" | "raw-text"`，默认 `"auto"`）；`DocxMediaKind` 与浏览器采集/Lua Filter 扩展 `"html"` 300 DPI 快照类型，快照后代严格排除出分页与表格几何采集（含 `collectPagedDocxTableGeometries`）；按请求随机化 `MD_DOCX_HTML_SNAPSHOT_CLASS` 防伪造围栏注入；Class B 语义 HTML 经 `pandoc.read(..., "html")` 与内联 HTML 栈递归转原生可编辑 Word 节点；新增 `tests/engine/html-routing-docx.test.ts` 与 `tests/engine/deep-docx-html-gate.test.ts`（5 道真实 Pandoc 3.9.0.2 OOXML 验收门禁）。
+- **`markdown-echarts-py`**：适配新旧版本 `types-PyYAML` 的 `_StrictYamlLoader.compose_node` 返回类型注解（收紧为 `yaml.Node` 并补充 `node is None` 防御分支）。
+- **`markdown-themes`**：15 套内置 `theme.json` 版本同步升至 `0.9.0`。
+- **全生态锁步**：全部 15 个子仓 / 16 个公开包（13 npm + 3 PyPI）统一锁步发布至 `0.9.0`。
+
 ## [0.8.2] - 2026-12-19
 
 ### 修复（全 14 仓 / 15 公开包锁步发布）
