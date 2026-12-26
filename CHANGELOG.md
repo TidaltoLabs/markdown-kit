@@ -4,6 +4,15 @@
 
 > 说明：总仓采用「只聚合、不合并」治理范式，各子仓库独立的完整变更记录见对应 `repos/*/CHANGELOG.md`；官方无头服务 `TidaltoLabs/morphdoc-server` 与本总仓主次版本保持同步对齐。
 
+## [0.9.2] - 2026-12-26
+
+### 修复（全 15 仓 / 16 公开包锁步发布）
+- **`markdown-html`**：新增 `html_block` 源码偏移区间追踪（`renderMarkdownTrackingHtmlBlocks`）与可选 `inlineMarkdownRanges` + `parse5` `sourceCodeLocationInfo` 校验，彻底消除 `renderMarkdownWithHtml` 对 `markdown-it` 已渲染段落的二次 `renderInline`（修复反斜杠转义 `\*\*` / `\*` / `\[...](...)` / `\`` 及 `breaks: true` 下多行 `$` 公式被二次加粗或产生重复 `<br><br>`）；零 HTML 私有属性注入防伪造；放宽原生 `html_block` 文本反转义（`rendered !== node.value`）并新增 `renderInlinePreservingEdgeNewlines` 保护容器边界换行。
+- **`markdown-document`**：`renderMarkdown` 统一复用 `renderMarkdownWithHtml`，消除重复的 `preprocessMixedHtmlMarkdown` + `sanitizeHtmlFragment` 二次渲染路径，并补充反转义与 `<details><summary>` 混合回归单测（9 文件 / 65 条全绿）。
+- **共享黄金契约**：`fixtures/html-cjk-security-v1/cases.json` 与 `scripts/contract-check.mjs` 增补 4 条转义/多行公式负例并支持 `breaks` 与 `expectedRawContains`（全套 **19 + 23 + 17** 条用例全部一致）。
+- **`markdown-themes`**：15 套内置 `theme.json` 及生成 ESM 主题模块同步升至 `0.9.2`。
+- **全生态锁步**：全部 15 个子仓 / 16 个公开包（13 npm + 3 PyPI）统一锁步发布至 `0.9.2`，同步对齐 `morphdoc-server@0.9.2`。
+
 ## [0.9.1] - 2026-12-26
 
 ### 新增与修复（全 15 仓 / 16 公开包锁步发布）

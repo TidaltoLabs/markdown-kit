@@ -240,19 +240,27 @@ if (suite === "all" || suite === "html-cjk") {
   const { renderMarkdown } = await import(pathToFileURL(docEntry).href);
 
   const mdHtml = new MarkdownIt({ html: true }).use(markdownItHtml);
+  const mdHtmlBreaks = new MarkdownIt({ html: true, breaks: true }).use(markdownItHtml);
   const mdStream = new MarkdownIt({ html: true }).use(streamCjkPlugin);
+  const mdStreamBreaks = new MarkdownIt({ html: true, breaks: true }).use(streamCjkPlugin);
 
   const rows = [];
   for (const c of fixture.cjkEmphasisCases ?? []) {
-    const htmlOut = renderMarkdownWithHtml(c.markdown, mdHtml).html;
+    const useBreaks = Boolean(c.breaks);
+    const htmlOut = renderMarkdownWithHtml(c.markdown, useBreaks ? mdHtmlBreaks : mdHtml).html;
     const streamOut = c.markdown.includes("html preview")
       ? htmlOut
-      : mdStream.render(c.markdown);
-    const docOut = renderMarkdown(c.markdown).bodyHtml;
+      : (useBreaks ? mdStreamBreaks : mdStream).render(c.markdown);
+    const docOut = renderMarkdown(c.markdown, { breaks: useBreaks }).bodyHtml;
 
-    const checkText = (out) => {
+    const checkText = (out, checkRaw) => {
       for (const s of c.expectedContains ?? []) {
         if (!out.includes(s)) return false;
+      }
+      if (checkRaw) {
+        for (const s of c.expectedRawContains ?? []) {
+          if (!out.includes(s)) return false;
+        }
       }
       for (const s of c.expectedNotContains ?? []) {
         if (out.includes(s)) return false;
@@ -260,9 +268,9 @@ if (suite === "all" || suite === "html-cjk") {
       return true;
     };
 
-    const htmlOk = checkText(htmlOut);
-    const streamOk = checkText(streamOut);
-    const docOk = checkText(docOut);
+    const htmlOk = checkText(htmlOut, true);
+    const streamOk = checkText(streamOut, true);
+    const docOk = checkText(docOut, false);
     const passed = htmlOk && streamOk && docOk;
     if (!passed) globalOk = false;
     rows.push([

@@ -85,6 +85,37 @@
       "markdown": "https://example.com/**a：**1",
       "expectedContains": ["https://example.com/**a：**1"],
       "expectedNotContains": ["<strong>"]
+    },
+    {
+      "id": "cjk-neg-escaped-asterisk",
+      "kind": "negative",
+      "markdown": "\\*\\*提示：\\*\\*1. 转义",
+      "expectedContains": ["**提示：**1. 转义"],
+      "expectedNotContains": ["<strong>"]
+    },
+    {
+      "id": "cjk-neg-escaped-italic",
+      "kind": "negative",
+      "markdown": "\\*斜体转义\\*",
+      "expectedContains": ["*斜体转义*"],
+      "expectedNotContains": ["<em>"]
+    },
+    {
+      "id": "cjk-neg-escaped-link",
+      "kind": "negative",
+      "markdown": "\\[非链接\\](https://example.com)",
+      "expectedContains": ["[非链接]("],
+      "expectedRawContains": ["[非链接](https://example.com)"],
+      "expectedNotContains": [">非链接</a>"]
+    },
+    {
+      "id": "cjk-neg-multiline-math-breaks",
+      "kind": "negative",
+      "breaks": true,
+      "markdown": "$$\na**b：**1\n$$",
+      "expectedContains": [],
+      "expectedRawContains": ["$$<br>\na**b：**1<br>\n$$"],
+      "expectedNotContains": ["<strong>", "<br><br>"]
     }
   ],
   "securityCardCases": [
