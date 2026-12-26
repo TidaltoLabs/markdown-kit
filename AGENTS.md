@@ -22,7 +22,7 @@
 1. **L0（基础库）**：`markdown-echarts`、`markdown-echarts-py`、`markdown-mermaid`、`markdown-mermaid-py`、`markdown-themes`、`markdown-stream`、`markdown-font-pack`、`markdown-html`、`table-export`、`morphdoc-py`
    - 若涉及 ECharts 围栏 v1 协议或安全白名单变更，须保持 `markdown-echarts` 与 `markdown-echarts-py` 契约同步更新。
    - **全 15 仓严格锁步统一版本纪律（自 `v0.6.0` 起生效）**：每次 `markdown-kit` 发布版本（正式版 `vX.Y.Z` 或预发布版 `vX.Y.Z-beta.N` / `vX.Y.Z-rc.N`）时，**全部 15 个子仓（13 个 npm 包 + 3 个 PyPI 包）必须锁步统一升版、更新各自 `CHANGELOG.md`、按 `L0 -> L1 -> L2` 拓扑对齐跨仓依赖并同步推送 Tag 发布**（即使个别子仓当轮无功能代码修改也须同步发版，严禁再保留参差不齐的混用版本号）。
-   - 官方无头服务 `TidaltoLabs/morphdoc-server` 与 `markdown-kit` 保持主次版本号同步对齐（`markdown-kit` 当前基线 `v0.9.0`；`morphdoc-server` 当前基线 `v0.8.2`，待同步跟进 `v0.9.0`）。
+   - 官方无头服务 `TidaltoLabs/morphdoc-server` 与 `markdown-kit` 保持主次版本号同步对齐（`markdown-kit` 与 `morphdoc-server` 当前基线均为 `v0.9.1`）。
    - Python 子仓通过推送语义化 tag `vX.Y.Z`（或预发布 tag 对应 PEP 440 版本如 `X.Y.ZbN`）触发 GitHub Actions + PyPI OIDC Trusted Publishers 自动发版；Node 子仓通过对应 tag 触发 npm OIDC 自动发版。
 2. **L1（适配与扩展层）**：`markdown-block-styler`、`paging-engine`
 3. **L2（导出驱动与核心层）**：`paging-pdf`、`markdown-document`、`markdown-docx`

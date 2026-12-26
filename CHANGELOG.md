@@ -4,6 +4,15 @@
 
 > 说明：总仓采用「只聚合、不合并」治理范式，各子仓库独立的完整变更记录见对应 `repos/*/CHANGELOG.md`；官方无头服务 `TidaltoLabs/morphdoc-server` 与本总仓主次版本保持同步对齐。
 
+## [0.9.1] - 2026-12-26
+
+### 新增与修复（全 15 仓 / 16 公开包锁步发布）
+- **`markdown-html`**：新增 `cjkEmphasisPlugin`（`markdownItCjkEmphasis`）、`isCjkEmphasisPunctuation` 与策略开关 `fixCjkEmphasis`（默认 `true`），零 `\u200B`、严格 O(n) 线性复杂度（按 `StateInline` 缓存 `$` / `<` 探测与区间），修复 CommonMark §6.2 下中文全角标点紧接圈码/数字/汉字/括号导致强调失效并严格豁免围栏代码、行内反引号、显式 `html preview`、HTML 属性、数学公式与裸 URL；新增 `summarizeHtmlDiagnostics` 脱敏汇总器，全量安全诊断不再回显敏感原文并补禁 `-moz-element` / `image` / `-webkit-cross-fade`；修复 `styles.css` 中 Paged.js 打印防截断为 `break-inside: avoid; page-break-inside: avoid;`，并拆写 `details > summary` 4 选择器规避 `pagedjs@0.4.3` 的 `split(",")` 解析崩溃。
+- **`markdown-stream`**：新增零运行时依赖同源 `cjkEmphasisPlugin` 与 `isCjkEmphasisPunctuation`；修复 `remendStreamingMarkdown` 流式末尾 `**建议关注：*` 多补成 `***` 的闪烁边界；保持逐文件 100% 覆盖率。
+- **`markdown-document`**：`RenderedMarkdownDocument` 新增可选 `htmlDiagnosticsSummary` 并再导出 `cjkEmphasisPlugin` / `markdownItCjkEmphasis` / `summarizeHtmlDiagnostics`；同步 `SHARED_HTML_BASE_CSS` 与 `markdownPagedBaseStyles`（`preview-html` / `pdf` 双目标生效防跨页与 `details > summary` 4 选择器修复）。
+- **共享黄金契约**：新增 `fixtures/html-cjk-security-v1/cases.json`（13 条用例）并扩展 `scripts/contract-check.mjs` 支持 `--suite html-cjk`（纳入默认 `--suite all`）。
+- **全生态锁步**：全部 15 个子仓 / 16 个公开包（13 npm + 3 PyPI）统一锁步发布至 `0.9.1`，同步对齐 `morphdoc-server@0.9.1`。
+
 ## [0.9.0] - 2026-12-23
 
 ### 新增与变更（全 15 仓 / 16 公开包锁步发布）

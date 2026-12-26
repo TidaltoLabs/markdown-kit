@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "description": "markdown-kit 与 morphdoc-server 共享的 CJK 强调修复与 HTML 卡片安全脱敏黄金契约夹具",
+  "cjkEmphasisCases": [
+    {
+      "id": "cjk-pos-circled-priority",
+      "kind": "positive",
+      "markdown": "**建议关注优先级：**① 重点人群",
+      "expectedContains": ["<strong>建议关注优先级：</strong>① 重点人群"],
+      "expectedNotContains": ["\u200b"]
+    },
+    {
+      "id": "cjk-pos-number-tip",
+      "kind": "positive",
+      "markdown": "**提示：**1. 建议复查",
+      "expectedContains": ["<strong>提示：</strong>1. 建议复查"],
+      "expectedNotContains": ["\u200b"]
+    },
+    {
+      "id": "cjk-pos-hanzi-conclusion",
+      "kind": "positive",
+      "markdown": "**结论（2025年）：**超重率下降",
+      "expectedContains": ["<strong>结论（2025年）：</strong>超重率下降"],
+      "expectedNotContains": ["\u200b"]
+    },
+    {
+      "id": "cjk-pos-italic-note",
+      "kind": "positive",
+      "markdown": "*备注：*①",
+      "expectedContains": ["<em>备注：</em>①"],
+      "expectedNotContains": ["\u200b"]
+    },
+    {
+      "id": "cjk-pos-metric-parens",
+      "kind": "positive",
+      "markdown": "**指标（口径）：**数值",
+      "expectedContains": ["<strong>指标（口径）：</strong>数值"],
+      "expectedNotContains": ["\u200b"]
+    },
+    {
+      "id": "cjk-pos-streaming-unclosed",
+      "kind": "positive",
+      "markdown": "**建议关注：",
+      "expectedContains": ["**建议关注："],
+      "expectedNotContains": ["<strong>", "\u200b"]
+    },
+    {
+      "id": "cjk-neg-fenced-md",
+      "kind": "negative",
+      "markdown": "```md\n**标题：**①\n```",
+      "expectedContains": ["**标题：**", "①"],
+      "expectedNotContains": ["<strong>标题：</strong>", "<strong>"]
+    },
+    {
+      "id": "cjk-neg-inline-code",
+      "kind": "negative",
+      "markdown": "`**标题：**①`",
+      "expectedContains": ["<code>**标题：**①</code>"],
+      "expectedNotContains": ["<strong>"]
+    },
+    {
+      "id": "cjk-neg-html-preview-block",
+      "kind": "negative",
+      "markdown": "```html preview\n<p>**标题：**①</p>\n```",
+      "expectedContains": ["<p>**标题：**①</p>"],
+      "expectedNotContains": ["<strong>"]
+    },
+    {
+      "id": "cjk-neg-html-attr",
+      "kind": "negative",
+      "markdown": "<span title=\"**a：**1\">文本</span>",
+      "expectedContains": ["title=\"**a：**1\""],
+      "expectedNotContains": ["<strong>"]
+    },
+    {
+      "id": "cjk-neg-inline-math",
+      "kind": "negative",
+      "markdown": "$x = **a：**1 + y$",
+      "expectedContains": [],
+      "expectedNotContains": ["<strong>"]
+    },
+    {
+      "id": "cjk-neg-url",
+      "kind": "negative",
+      "markdown": "https://example.com/**a：**1",
+      "expectedContains": ["https://example.com/**a：**1"],
+      "expectedNotContains": ["<strong>"]
+    }
+  ],
+  "securityCardCases": [
+    {
+      "id": "card-css-allowlist-and-redaction",
+      "detailsMode": "expand-all",
+      "markdown": "```html preview\n<style>\n@import url('https://canary-v1.invalid/a.css');\n.grid { display: grid; grid-template-columns: repeat(2, 1fr); }\n.card { border-radius: 10px; background-image: linear-gradient(135deg, #1f5463, #2c7a7b); break-inside: avoid; page-break-inside: avoid; }\n.bad { position: fixed; z-index: 99999; --canary-var-v1: red; width: expression(alert(1)); }\n</style>\n<div class=\"grid\"><div class=\"card\" oncanary_v1=\"1\">卡片正文</div></div>\n```\n\n<script>window.c=\"CANARY_SCRIPT_V1\";</script>\n<a href=\"javascript:CANARY_JS_V1\">坏链</a>\n\n<details><summary>外层</summary><details><summary>内层</summary><p>内容</p></details></details>",
+      "expectedContains": [
+        "data-md-html-scope=\"hb-1\"",
+        "grid-template-columns:",
+        "border-radius: 10px",
+        "linear-gradient(",
+        "break-inside: avoid",
+        "page-break-inside: avoid"
+      ],
+      "expectedNotContains": [
+        "@import",
+        "position: fixed",
+        "99999",
+        "expression(",
+        "<script",
+        "javascript:"
+      ],
+      "canaries": [
+        "https://canary-v1.invalid/a.css",
+        "--canary-var-v1",
+        "oncanary_v1",
+        "CANARY_SCRIPT_V1",
+        "CANARY_JS_V1"
+      ],
+      "expectedOpenDetailsCount": 2,
+      "minBlockedCategories": {
+        "blockedTags": 1,
+        "blockedEventAttrs": 1,
+        "blockedUrls": 1,
+        "blockedCss": 4
+      }
+    }
+  ]
+}

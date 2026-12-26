@@ -13,10 +13,11 @@ if (args.includes("--help") || args.includes("-h")) {
 执行 markdown-kit 跨语言黄金契约校验：
 - ECharts v1: @tidaltolabs/markdown-echarts <-> tidaltolabs-markdown-echarts
 - Mermaid v1: @tidaltolabs/markdown-mermaid <-> tidaltolabs-markdown-mermaid
+- HTML/CJK/Security v1: @tidaltolabs/markdown-html <-> @tidaltolabs/markdown-stream <-> @tidaltolabs/markdown-document
 
 选项:
   --build              若前端子仓缺少 node_modules 或 dist/，自动执行 pnpm install --frozen-lockfile 与 pnpm run build
-  --suite <all|echarts|mermaid>  选择要运行的契约套件（默认 all）
+  --suite <all|echarts|mermaid|html-cjk>  选择要运行的契约套件（默认 all）
   --cases PATH         向后兼容参数，仅运行指定的 echarts-v1 用例文件
   -h, --help           显示帮助信息`);
   process.exit(0);
@@ -219,6 +220,113 @@ print(json.dumps(out, ensure_ascii=False))
   }
   console.log(`Mermaid v1 跨语言黄金契约校验（共 ${cases.length} 条用例）：\n`);
   printTable(["用例 ID", "预期", "Node (@tidaltolabs/markdown-mermaid)", "Python (tidaltolabs-markdown-mermaid)", "结论"], rows);
+  console.log("");
+}
+
+// ==================== 3. HTML / CJK 强调 / 安全脱敏诊断契约校验 ====================
+if (suite === "all" || suite === "html-cjk") {
+  const casesPath = path.join(ROOT_DIR, "fixtures/html-cjk-security-v1/cases.json");
+  const htmlEntry = ensureBuiltDist("repos/markdown-html", "dist/index.js");
+  const streamEntry = ensureBuiltDist("repos/markdown-stream", "dist/index.js");
+  const docEntry = ensureBuiltDist("repos/markdown-document", "dist/index.js");
+  const mdItEntry = path.join(ROOT_DIR, "repos/markdown-html/node_modules/markdown-it/index.mjs");
+  const fixture = JSON.parse(readFileSync(casesPath, "utf8"));
+
+  const { default: MarkdownIt } = await import(pathToFileURL(mdItEntry).href);
+  const { markdownItHtml, renderMarkdownWithHtml, summarizeHtmlDiagnostics } = await import(
+    pathToFileURL(htmlEntry).href
+  );
+  const { cjkEmphasisPlugin: streamCjkPlugin } = await import(pathToFileURL(streamEntry).href);
+  const { renderMarkdown } = await import(pathToFileURL(docEntry).href);
+
+  const mdHtml = new MarkdownIt({ html: true }).use(markdownItHtml);
+  const mdStream = new MarkdownIt({ html: true }).use(streamCjkPlugin);
+
+  const rows = [];
+  for (const c of fixture.cjkEmphasisCases ?? []) {
+    const htmlOut = renderMarkdownWithHtml(c.markdown, mdHtml).html;
+    const streamOut = c.markdown.includes("html preview")
+      ? htmlOut
+      : mdStream.render(c.markdown);
+    const docOut = renderMarkdown(c.markdown).bodyHtml;
+
+    const checkText = (out) => {
+      for (const s of c.expectedContains ?? []) {
+        if (!out.includes(s)) return false;
+      }
+      for (const s of c.expectedNotContains ?? []) {
+        if (out.includes(s)) return false;
+      }
+      return true;
+    };
+
+    const htmlOk = checkText(htmlOut);
+    const streamOk = checkText(streamOut);
+    const docOk = checkText(docOut);
+    const passed = htmlOk && streamOk && docOk;
+    if (!passed) globalOk = false;
+    rows.push([
+      c.id,
+      c.kind,
+      htmlOk ? "OK" : "FAIL",
+      streamOk ? "OK" : "FAIL",
+      docOk ? "OK" : "FAIL",
+      passed ? "一致" : "不一致"
+    ]);
+  }
+
+  for (const c of fixture.securityCardCases ?? []) {
+    const htmlRes = renderMarkdownWithHtml(c.markdown, mdHtml, {
+      policy: { detailsMode: c.detailsMode ?? "native" }
+    });
+    const docRes = renderMarkdown(c.markdown, {
+      detailsMode: c.detailsMode ?? "native"
+    });
+    const htmlSummary = summarizeHtmlDiagnostics(htmlRes.diagnostics);
+    const docSummary = docRes.htmlDiagnosticsSummary;
+
+    const checkCard = (html, diagList, summary) => {
+      for (const s of c.expectedContains ?? []) {
+        if (!html.includes(s)) return false;
+      }
+      for (const s of c.expectedNotContains ?? []) {
+        if (html.includes(s)) return false;
+      }
+      const diagJson = JSON.stringify(diagList);
+      for (const secret of c.canaries ?? []) {
+        if (html.includes(secret) || diagJson.includes(secret)) return false;
+      }
+      if (typeof c.expectedOpenDetailsCount === "number") {
+        const openCount = (html.match(/<details open="">/gu) ?? []).length;
+        if (openCount !== c.expectedOpenDetailsCount) return false;
+      }
+      if (!summary) return false;
+      const cat = summary.categories;
+      const catSum =
+        cat.blockedTags + cat.blockedEventAttrs + cat.blockedUrls + cat.blockedCss + cat.otherBlocked;
+      if (summary.blockedTotal !== catSum) return false;
+      for (const [k, minVal] of Object.entries(c.minBlockedCategories ?? {})) {
+        if ((cat[k] ?? 0) < minVal) return false;
+      }
+      return true;
+    };
+
+    const htmlOk = checkCard(htmlRes.html, htmlRes.diagnostics, htmlSummary);
+    const docOk = checkCard(docRes.bodyHtml, docRes.htmlDiagnostics ?? [], docSummary);
+    const passed = htmlOk && docOk;
+    if (!passed) globalOk = false;
+    rows.push([
+      c.id,
+      "security",
+      htmlOk ? `OK(${htmlSummary.blockedTotal})` : "FAIL",
+      "N/A",
+      docOk ? `OK(${docSummary?.blockedTotal ?? 0})` : "FAIL",
+      passed ? "一致" : "不一致"
+    ]);
+  }
+
+  console.log(`HTML / CJK 强调 / 安全脱敏诊断黄金契约校验（共 ${rows.length} 条用例）：\n`);
+  printTable(["用例 ID", "类型", "markdown-html", "markdown-stream", "markdown-document", "结论"], rows);
 }
 
 process.exit(globalOk ? 0 : 1);
